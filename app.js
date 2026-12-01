@@ -42,11 +42,11 @@
     currentVideo: null,
     editing: false,
     previewUrl: null,
+    previewThumbUrl: null,
     showFavorites: false,
     adminSearch: "",
     adminFilter: "all",
-    activeModal: null,
-    modalHistory: false
+    modalStack: []
   };
 
   const esc = s =>
@@ -89,7 +89,7 @@
     el.classList.toggle("success", ok);
   }
 
-  function loader(on, msg = "Loading...") {
+  function loader(on, msg = "Memuat...") {
     $("globalLoader")?.classList.toggle("hidden", !on);
 
     if ($("loaderText")) {
@@ -117,11 +117,12 @@
   function ready() {
     if (!supabase) {
       if ($("videoGrid")) {
-        $("videoGrid").innerHTML =
-          '<div class="loading-card">' +
-          '<b>Supabase belum dikonfigurasi.</b>' +
-          '<span>Periksa config.js dan konfigurasi Supabase.</span>' +
-          '</div>';
+        $("videoGrid").innerHTML = `
+          <div class="loading-card">
+            <b>Supabase belum dikonfigurasi.</b>
+            <span>Periksa config.js dan pengaturan Supabase.</span>
+          </div>
+        `;
       }
 
       return false;
@@ -131,14 +132,12 @@
   }
 
   // =====================================
-  // SMART BACK NAVIGATION
+  // NAVIGASI MODAL / TOMBOL BACK
   // =====================================
 
   function showModal(id) {
     const modal = $(id);
-    if (!modal) return;
-
-    if (!modal.classList.contains("hidden")) return;
+    if (!modal || !modal.classList.contains("hidden")) return;
 
     history.pushState(
       { bk3pModal: id },
@@ -146,8 +145,7 @@
       location.pathname + location.search + "#" + id
     );
 
-    state.activeModal = id;
-    state.modalHistory = true;
+    state.modalStack.push(id);
 
     modal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -155,30 +153,38 @@
 
   function hideModal(id, fromBack = false) {
     const modal = $(id);
+
     if (!modal || modal.classList.contains("hidden")) return;
 
-    if (!fromBack && state.modalHistory) {
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
+
+    if (!fromBack && topModal === id) {
       history.back();
       return;
     }
 
     modal.classList.add("hidden");
 
+    state.modalStack = state.modalStack.filter(
+      modalId => modalId !== id
+    );
+
     if (id === "videoModal") {
       $("videoPlayer")?.pause();
       $("videoPlayer")?.removeAttribute("src");
       $("videoPlayer")?.load();
+
       state.currentVideo = null;
     }
-
-    state.activeModal = null;
-    state.modalHistory = false;
 
     const anotherOpen = [
       "videoModal",
       "loginModal",
       "adminModal"
-    ].some(mid => $(mid) && !$(mid).classList.contains("hidden"));
+    ].some(mid =>
+      $(mid) && !$(mid).classList.contains("hidden")
+    );
 
     if (!anotherOpen) {
       document.body.style.overflow = "";
@@ -186,21 +192,16 @@
   }
 
   window.addEventListener("popstate", () => {
-    const open = [
-      "videoModal",
-      "loginModal",
-      "adminModal"
-    ].find(id =>
-      $(id) && !$(id).classList.contains("hidden")
-    );
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
 
-    if (open) {
-      hideModal(open, true);
+    if (topModal) {
+      hideModal(topModal, true);
     }
   });
 
   // =====================================
-  // PUBLIC VIDEOS
+  // VIDEO PUBLIK
   // =====================================
 
   async function fetchAll() {
@@ -241,11 +242,14 @@
       (state.activeCategory === "all" ? "active" : "") +
       '" data-category="all">Semua</button>' +
 
-      state.categories.map(c =>
-        `<button class="chip ${
-          state.activeCategory === c.id ? "active" : ""
-        }" data-category="${esc(c.id)}">${esc(c.name)}</button>`
-      ).join("");
+      state.categories.map(c => `
+        <button
+          class="chip ${
+            state.activeCategory === c.id ? "active" : ""
+          }"
+          data-category="${esc(c.id)}"
+        >${esc(c.name)}</button>
+      `).join("");
 
     $("categoryRow").querySelectorAll("button").forEach(b => {
       b.addEventListener("click", () => {
@@ -258,9 +262,9 @@
     if ($("videoCategory")) {
       $("videoCategory").innerHTML =
         '<option value="">Tanpa kategori</option>' +
-        state.categories.map(c =>
-          `<option value="${esc(c.id)}">${esc(c.name)}</option>`
-        ).join("");
+        state.categories.map(c => `
+          <option value="${esc(c.id)}">${esc(c.name)}</option>
+        `).join("");
     }
   }
 
@@ -289,7 +293,9 @@
     }
 
     if (sort === "popular") {
-      list.sort((a, b) => (b.views || 0) - (a.views || 0));
+      list.sort((a, b) =>
+        Number(b.views || 0) - Number(a.views || 0)
+      );
     }
 
     if (sort === "oldest") {
@@ -312,9 +318,11 @@
 
     const list = filteredVideos();
 
-    $("resultCount").textContent =
-      `${list.length} video${list.length === 1 ? "" : "s"}` +
-      (state.showFavorites ? " · Favorit" : "");
+    if ($("resultCount")) {
+      $("resultCount").textContent =
+        `${list.length} video` +
+        (state.showFavorites ? " · Favorit" : "");
+    }
 
     $("emptyState")?.classList.toggle(
       "hidden",
@@ -323,12 +331,19 @@
 
     $("videoGrid").innerHTML = list.map(v => {
       const t = thumbUrl(v);
+
       const cat =
         state.categories.find(c => c.id === v.category_id)?.name ||
-        "Uncategorized";
+        "Tanpa kategori";
+
+      const saved = state.favorites.has(v.id);
 
       return `
-        <article class="video-card" data-id="${esc(v.id)}" tabindex="0">
+        <article
+          class="video-card"
+          data-id="${esc(v.id)}"
+          tabindex="0"
+        >
           <div class="thumb-wrap">
             ${
               t
@@ -339,11 +354,11 @@
             <span class="card-category">${esc(cat)}</span>
 
             <button
-              class="bookmark ${state.favorites.has(v.id) ? "saved" : ""}"
+              class="bookmark ${saved ? "saved" : ""}"
               data-fav="${esc(v.id)}"
               aria-label="Simpan favorit"
             >
-              ${state.favorites.has(v.id) ? "♥" : "♡"}
+              ${saved ? "♥" : "♡"}
             </button>
 
             <div class="play-overlay"><span>▶</span></div>
@@ -351,12 +366,13 @@
 
           <div class="card-body">
             <h3 class="card-title">${esc(v.title)}</h3>
+
             <p class="card-caption">
               ${esc(v.caption || v.description || "Belum ada caption.")}
             </p>
 
             <div class="card-meta">
-              <span>▶ ${fmt(v.views)} plays</span>
+              <span>▶ ${fmt(v.views)} kali ditonton</span>
               <span>${dateLabel(v.created_at)}</span>
             </div>
           </div>
@@ -371,7 +387,9 @@
       });
 
       card.addEventListener("keydown", e => {
-        if (e.key === "Enter") openVideo(card.dataset.id);
+        if (e.key === "Enter") {
+          openVideo(card.dataset.id);
+        }
       });
     });
 
@@ -388,18 +406,12 @@
       $("totalCount").textContent = fmt(state.videos.length);
     }
 
-    if ($("totalViews")) {
-      $("totalViews").textContent = fmt(
-        state.videos.reduce(
-          (n, v) => n + Number(v.views || 0),
-          0
-        )
-      );
-    }
+    // Statistik jumlah ditonton tidak ditampilkan di halaman utama.
+    // Statistik penayangan admin tetap tersedia.
   }
 
   // =====================================
-  // FAVORITES
+  // FAVORIT
   // =====================================
 
   function toggleFavorite(id) {
@@ -430,13 +442,14 @@
       state.favorites.has(state.currentVideo.id);
 
     b.classList.toggle("saved", !!saved);
+
     b.innerHTML =
       (saved ? "♥" : "♡") +
-      `<span>${saved ? "Tersimpan" : "Simpan"}</span>`;
+      `<span>${saved ? "Tersimpan" : "Simpan favorit"}</span>`;
   }
 
   // =====================================
-  // VIDEO PLAYER
+  // PEMUTAR VIDEO
   // =====================================
 
   async function openVideo(id) {
@@ -448,18 +461,32 @@
 
     state.currentVideo = v;
 
-    $("videoPlayer").pause();
-    $("videoPlayer").src = videoUrl(v);
-    $("videoPlayer").load();
+    const player = $("videoPlayer");
 
-    $("detailTitle").textContent = v.title;
-    $("detailCategory").textContent =
-      state.categories.find(c => c.id === v.category_id)?.name ||
-      "VIDEO";
+    if (player) {
+      player.pause();
+      player.src = videoUrl(v);
+      player.load();
+    }
 
-    $("detailCaption").textContent = v.caption || "";
-    $("detailDescription").textContent =
-      v.description || "Belum ada deskripsi.";
+    if ($("detailTitle")) {
+      $("detailTitle").textContent = v.title;
+    }
+
+    if ($("detailCategory")) {
+      $("detailCategory").textContent =
+        state.categories.find(c => c.id === v.category_id)?.name ||
+        "VIDEO";
+    }
+
+    if ($("detailCaption")) {
+      $("detailCaption").textContent = v.caption || "";
+    }
+
+    if ($("detailDescription")) {
+      $("detailDescription").textContent =
+        v.description || "Belum ada deskripsi.";
+    }
 
     updateDetailFavorite();
 
@@ -495,7 +522,7 @@
   }
 
   // =====================================
-  // COMMENTS
+  // KOMENTAR
   // =====================================
 
   async function renderComments(id) {
@@ -518,8 +545,10 @@
 
     const rows = data || [];
 
-    $("commentCount").textContent =
-      `${rows.length} komentar`;
+    if ($("commentCount")) {
+      $("commentCount").textContent =
+        `${rows.length} komentar`;
+    }
 
     $("commentList").innerHTML = rows.length
       ? rows.map(c => `
@@ -557,11 +586,11 @@
     $("commentInput").value = "";
 
     renderComments(state.currentVideo.id);
-    toast("Komentar ditambahkan.");
+    toast("Komentar berhasil ditambahkan.");
   }
 
   // =====================================
-  // ADMIN AUTHENTICATION
+  // LOGIN ADMIN
   // =====================================
 
   async function checkAdmin(session) {
@@ -591,9 +620,11 @@
 
     state.admin = !!data;
 
-    $("adminOpen").textContent = state.admin
-      ? "▣ Dashboard"
-      : "▣ Admin";
+    if ($("adminOpen")) {
+      $("adminOpen").textContent = state.admin
+        ? "▣ Dashboard"
+        : "▣ Admin";
+    }
 
     $("adminCommentEntry")?.classList.toggle(
       "hidden",
@@ -625,7 +656,7 @@
   async function login(e) {
     e.preventDefault();
 
-    setMessage("loginMessage", "Memeriksa akun...");
+    setMessage("loginMessage", "Sedang memeriksa akun...");
 
     const { data, error } = await supabase.auth
       .signInWithPassword({
@@ -636,7 +667,7 @@
     if (error) {
       setMessage(
         "loginMessage",
-        "Login gagal. Periksa email dan password."
+        "Login gagal. Periksa email dan kata sandi."
       );
       return;
     }
@@ -654,28 +685,39 @@
       return;
     }
 
-    // Tutup login dan buka dashboard tanpa meninggalkan riwayat.
-    $("loginModal").classList.add("hidden");
+    // Ganti modal login menjadi dashboard pada riwayat yang sama.
+    $("loginModal")?.classList.add("hidden");
 
-    state.activeModal = null;
-    state.modalHistory = false;
+    const index = state.modalStack.lastIndexOf("loginModal");
 
-    $("loginForm").reset();
+    if (index !== -1) {
+      state.modalStack[index] = "adminModal";
+    } else {
+      state.modalStack.push("adminModal");
+    }
 
+    history.replaceState(
+      { bk3pModal: "adminModal" },
+      "",
+      location.pathname + location.search + "#adminModal"
+    );
+
+    $("adminModal")?.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+
+    $("loginForm")?.reset();
     setMessage("loginMessage", "");
-
-    showModal("adminModal");
 
     await refreshAdmin();
   }
 
   async function logout() {
-    if (!confirm("Yakin ingin logout dari admin?")) return;
+    if (!confirm("Yakin ingin keluar dari akun admin?")) return;
 
     const { error } = await supabase.auth.signOut();
 
     if (error) {
-      toast("Logout gagal.");
+      toast("Gagal logout.");
       return;
     }
 
@@ -685,13 +727,15 @@
 
     hideModal("adminModal", true);
 
-    $("adminOpen").textContent = "▣ Admin";
+    if ($("adminOpen")) {
+      $("adminOpen").textContent = "▣ Admin";
+    }
 
     toast("Berhasil logout.");
   }
 
   // =====================================
-  // ADMIN DASHBOARD
+  // DASHBOARD ADMIN
   // =====================================
 
   async function refreshAdmin() {
@@ -714,8 +758,12 @@
 
     if (error) {
       console.error(error);
-      $("adminVideoList").textContent =
-        "Gagal memuat daftar video.";
+
+      if ($("adminVideoList")) {
+        $("adminVideoList").textContent =
+          "Gagal memuat daftar video.";
+      }
+
       return;
     }
 
@@ -745,8 +793,10 @@
       );
     }
 
-    $("adminVideoCount").textContent =
-      `${rows.length} videos`;
+    if ($("adminVideoCount")) {
+      $("adminVideoCount").textContent =
+        `${rows.length} video`;
+    }
 
     box.innerHTML = `
       <div class="admin-tools">
@@ -758,8 +808,8 @@
 
         <select id="adminFilter">
           <option value="all">Semua video</option>
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
+          <option value="published">Sudah tayang</option>
+          <option value="draft">Draf</option>
         </select>
       </div>
 
@@ -782,8 +832,8 @@
                   <div>
                     <b>${esc(v.title)}</b>
                     <small>
-                      ${esc(cat)} · ${fmt(v.views)} plays ·
-                      ${v.published ? "Published" : "Draft"}
+                      ${esc(cat)} · ${fmt(v.views)} kali ditonton ·
+                      ${v.published ? "Tayang" : "Draf"}
                     </small>
                   </div>
 
@@ -793,7 +843,7 @@
                     </button>
 
                     <button data-publish="${esc(v.id)}">
-                      ${v.published ? "Unpublish" : "Publish"}
+                      ${v.published ? "Jadikan draf" : "Terbitkan"}
                     </button>
 
                     <button
@@ -822,12 +872,14 @@
       $("adminSearchInput")?.setSelectionRange(pos, pos);
     });
 
-    $("adminFilter").value = state.adminFilter;
+    if ($("adminFilter")) {
+      $("adminFilter").value = state.adminFilter;
 
-    $("adminFilter").addEventListener("change", e => {
-      state.adminFilter = e.target.value;
-      renderAdminVideos();
-    });
+      $("adminFilter").addEventListener("change", e => {
+        state.adminFilter = e.target.value;
+        renderAdminVideos();
+      });
+    }
 
     box.querySelectorAll("[data-edit]").forEach(b => {
       b.addEventListener("click", () =>
@@ -850,6 +902,7 @@
 
   async function togglePublish(id) {
     const video = state.adminVideos.find(v => v.id === id);
+
     if (!video || !state.admin) return;
 
     const next = !video.published;
@@ -864,7 +917,7 @@
       return;
     }
 
-    toast(next ? "Video dipublikasikan." : "Video menjadi draft.");
+    toast(next ? "Video berhasil diterbitkan." : "Video dijadikan draf.");
 
     await fetchAll();
     await refreshAdmin();
@@ -886,9 +939,7 @@
       "Kosongkan jika tidak ingin mengganti video.";
 
     $("formTitle").textContent = "Edit video";
-
-    $("publishBtn").textContent =
-      "Simpan perubahan ↗";
+    $("publishBtn").textContent = "Simpan perubahan ↗";
 
     $("cancelEdit").classList.remove("hidden");
 
@@ -898,23 +949,47 @@
     });
   }
 
+  function clearPreviewUrls() {
+    if (state.previewUrl) {
+      URL.revokeObjectURL(state.previewUrl);
+      state.previewUrl = null;
+    }
+
+    if (state.previewThumbUrl) {
+      URL.revokeObjectURL(state.previewThumbUrl);
+      state.previewThumbUrl = null;
+    }
+  }
+
   function resetEditor() {
     state.editing = false;
 
-    $("videoForm").reset();
-    $("editingId").value = "";
+    clearPreviewUrls();
 
-    $("formTitle").textContent = "Upload new video";
-    $("publishBtn").textContent = "Publish video ↗";
+    $("videoForm")?.reset();
 
-    $("videoFileHint").textContent =
-      "Pilih video dari perangkat. Saat edit, kosongkan jika tidak ingin mengganti.";
+    if ($("editingId")) {
+      $("editingId").value = "";
+    }
 
-    $("cancelEdit").classList.add("hidden");
-    $("previewBox").classList.add("hidden");
+    if ($("formTitle")) {
+      $("formTitle").textContent = "Unggah video baru";
+    }
 
-    $("previewVideo").removeAttribute("src");
-    $("previewImage").removeAttribute("src");
+    if ($("publishBtn")) {
+      $("publishBtn").textContent = "Terbitkan video ↗";
+    }
+
+    if ($("videoFileHint")) {
+      $("videoFileHint").textContent =
+        "Pilih video dari perangkat. Saat edit, kosongkan jika tidak ingin mengganti.";
+    }
+
+    $("cancelEdit")?.classList.add("hidden");
+    $("previewBox")?.classList.add("hidden");
+
+    $("previewVideo")?.removeAttribute("src");
+    $("previewImage")?.removeAttribute("src");
 
     setMessage("uploadMessage", "");
   }
@@ -961,7 +1036,7 @@
       return;
     }
 
-    loader(true, "Mengunggah video...");
+    loader(true, "Sedang mengunggah video...");
 
     try {
       let video_path;
@@ -1023,7 +1098,8 @@
 
       setMessage(
         "uploadMessage",
-        "Gagal menyimpan: " + (err.message || "Periksa Storage dan policy.")
+        "Gagal menyimpan: " +
+        (err.message || "Periksa Storage dan kebijakan akses.")
       );
 
     } finally {
@@ -1077,11 +1153,11 @@
     await fetchAll();
     await refreshAdmin();
 
-    toast("Video dihapus.");
+    toast("Video berhasil dihapus.");
   }
 
   // =====================================
-  // CATEGORIES
+  // KATEGORI
   // =====================================
 
   async function loadAdminCategories() {
@@ -1099,6 +1175,8 @@
 
     renderCategories();
 
+    if (!$("adminCategoryList")) return;
+
     $("adminCategoryList").innerHTML =
       state.categories.map(c => `
         <div class="admin-category-row">
@@ -1114,7 +1192,7 @@
       .querySelectorAll("[data-catdelete]")
       .forEach(b => {
         b.addEventListener("click", async () => {
-          if (!confirm("Hapus kategori ini?")) return;
+          if (!confirm("Yakin ingin menghapus kategori ini?")) return;
 
           const { error } = await supabase
             .from("categories")
@@ -1129,7 +1207,7 @@
           await fetchAll();
           await refreshAdmin();
 
-          toast("Kategori dihapus.");
+          toast("Kategori berhasil dihapus.");
         });
       });
   }
@@ -1147,7 +1225,7 @@
       .insert({ name });
 
     if (error) {
-      toast("Gagal menambah kategori.");
+      toast("Gagal menambahkan kategori.");
       return;
     }
 
@@ -1156,11 +1234,11 @@
     await fetchAll();
     await refreshAdmin();
 
-    toast("Kategori ditambahkan.");
+    toast("Kategori berhasil ditambahkan.");
   }
 
   // =====================================
-  // STATISTICS
+  // STATISTIK ADMIN
   // =====================================
 
   async function loadStats() {
@@ -1179,29 +1257,39 @@
         head: true
       });
 
-    $("statVideos").textContent = fmt(rows.length);
+    if ($("statVideos")) {
+      $("statVideos").textContent = fmt(rows.length);
+    }
 
-    $("statViews").textContent = fmt(
-      rows.reduce(
-        (a, v) => a + Number(v.views || 0),
-        0
-      )
-    );
+    if ($("statViews")) {
+      $("statViews").textContent = fmt(
+        rows.reduce(
+          (a, v) => a + Number(v.views || 0),
+          0
+        )
+      );
+    }
 
-    $("statComments").textContent = fmt(count || 0);
+    if ($("statComments")) {
+      $("statComments").textContent = fmt(count || 0);
+    }
 
-    $("topVideos").innerHTML =
-      [...rows]
-        .sort((a, b) => (b.views || 0) - (a.views || 0))
-        .slice(0, 8)
-        .map(v => `
-          <div class="top-video-row">
-            <b>${esc(v.title)}</b>
-            <span>${fmt(v.views)} plays</span>
-          </div>
-        `)
-        .join("") ||
-      '<div class="muted">Belum ada data.</div>';
+    if ($("topVideos")) {
+      $("topVideos").innerHTML =
+        [...rows]
+          .sort((a, b) =>
+            Number(b.views || 0) - Number(a.views || 0)
+          )
+          .slice(0, 8)
+          .map(v => `
+            <div class="top-video-row">
+              <b>${esc(v.title)}</b>
+              <span>${fmt(v.views)} kali ditonton</span>
+            </div>
+          `)
+          .join("") ||
+        '<div class="muted">Belum ada data.</div>';
+    }
   }
 
   function showTab(tab) {
@@ -1220,18 +1308,22 @@
   }
 
   // =====================================
-  // VIDEO PREVIEW
+  // PREVIEW VIDEO DAN THUMBNAIL
   // =====================================
 
   function preview() {
-    const vf = $("videoFile").files[0];
-    const tf = $("thumbnailFile").files[0];
+    const vf = $("videoFile")?.files[0];
+    const tf = $("thumbnailFile")?.files[0];
 
-    if (state.previewUrl) {
-      URL.revokeObjectURL(state.previewUrl);
+    clearPreviewUrls();
+
+    if (!vf && !tf) {
+      $("previewBox")?.classList.add("hidden");
+      toast("Pilih video atau thumbnail untuk pratinjau.");
+      return;
     }
 
-    $("previewBox").classList.remove("hidden");
+    $("previewBox")?.classList.remove("hidden");
 
     if (vf) {
       state.previewUrl = URL.createObjectURL(vf);
@@ -1239,23 +1331,23 @@
       $("previewVideo").src = state.previewUrl;
       $("previewVideo").classList.remove("hidden");
     } else {
-      $("previewVideo").classList.add("hidden");
+      $("previewVideo")?.classList.add("hidden");
+      $("previewVideo")?.removeAttribute("src");
     }
 
     if (tf) {
-      $("previewImage").src = URL.createObjectURL(tf);
+      state.previewThumbUrl = URL.createObjectURL(tf);
+
+      $("previewImage").src = state.previewThumbUrl;
       $("previewImage").classList.remove("hidden");
     } else {
-      $("previewImage").classList.add("hidden");
-    }
-
-    if (!vf && !tf) {
-      toast("Pilih video atau thumbnail untuk preview.");
+      $("previewImage")?.classList.add("hidden");
+      $("previewImage")?.removeAttribute("src");
     }
   }
 
   // =====================================
-  // INITIALIZATION
+  // INISIALISASI
   // =====================================
 
   async function init() {
@@ -1275,7 +1367,7 @@
   }
 
   // =====================================
-  // EVENT LISTENERS
+  // EVENT LISTENER
   // =====================================
 
   $("searchInput")?.addEventListener("input", renderVideos);
@@ -1283,11 +1375,15 @@
   $("sortSelect")?.addEventListener("change", renderVideos);
 
   $("clearFilters")?.addEventListener("click", () => {
-    $("searchInput").value = "";
-    $("sortSelect").value = "newest";
+    if ($("searchInput")) $("searchInput").value = "";
+    if ($("sortSelect")) $("sortSelect").value = "newest";
 
     state.activeCategory = "all";
     state.showFavorites = false;
+
+    if ($("showFavorites")) {
+      $("showFavorites").textContent = "Lihat favorit →";
+    }
 
     renderCategories();
     renderVideos();
@@ -1298,8 +1394,8 @@
 
     $("showFavorites").textContent =
       state.showFavorites
-        ? "Show all videos →"
-        : "View favorites →";
+        ? "Tampilkan semua video →"
+        : "Lihat favorit →";
 
     document.querySelector("#library")
       ?.scrollIntoView({ behavior: "smooth" });
@@ -1349,17 +1445,13 @@
   });
 
   $("closeLogin")?.addEventListener("click", closeLogin);
-
   $("closeAdmin")?.addEventListener("click", closeAdmin);
 
   $("loginForm")?.addEventListener("submit", login);
-
   $("videoForm")?.addEventListener("submit", saveVideo);
 
   $("cancelEdit")?.addEventListener("click", resetEditor);
-
   $("previewBtn")?.addEventListener("click", preview);
-
   $("addComment")?.addEventListener("click", addComment);
 
   $("categoryForm")?.addEventListener("submit", addCategory);
@@ -1370,22 +1462,18 @@
     });
   });
 
-  // Hamburger dihapus sepenuhnya.
-  // Tidak ada event mobileMenu lagi.
+  // Tidak ada menu hamburger atau fitur game.
 
   // Tombol Escape menutup modal paling atas.
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
 
-    const open = [
-      "videoModal",
-      "adminModal",
-      "loginModal"
-    ].find(id =>
-      $(id) && !$(id).classList.contains("hidden")
-    );
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
 
-    if (open) hideModal(open);
+    if (topModal) {
+      hideModal(topModal);
+    }
   });
 
   init();
