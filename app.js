@@ -42,27 +42,44 @@ async function renderComments(id){$("commentList").innerHTML='<div class="no-com
 async function addComment(){const body=$("commentInput").value.trim();if(!body||!state.currentVideo)return;const {error}=await supabase.from("comments").insert({video_id:state.currentVideo.id,body});if(error){toast("Gagal menambahkan komentar.");return}$("commentInput").value="";renderComments(state.currentVideo.id);toast("Komentar ditambahkan.")}
 
 // ADMIN CHECK — FIXED
-async function checkAdmin(session){
-  state.user=session?.user||null;
-  state.admin=false;
+async function checkAdmin(session) {
+  state.user = session?.user || null;
+  state.admin = false;
 
-  if(!state.user){
-    $("adminOpen").textContent="▣ Admin";
+  if (!state.user) {
+    $("adminOpen").textContent = "▣ Admin";
     $("adminCommentEntry").classList.add("hidden");
     return false;
   }
 
-  const {data,error}=await supabase.rpc("is_bk3p_admin");
+  const { data, error } = await supabase
+    .from("admins")
+    .select("user_id")
+    .eq("user_id", state.user.id)
+    .maybeSingle();
 
-  if(error){
-    console.error("Admin verification error:",error);
-    state.admin=false;
-  }else{
-    state.admin=data===true;
+  console.log("ADMIN DEBUG:", {
+    uid: state.user.id,
+    data,
+    error
+  });
+
+  if (error) {
+    alert("ADMIN ERROR: " + error.message);
+  } else if (!data) {
+    alert("UID akun login tidak ditemukan di tabel admins.");
   }
 
-  $("adminOpen").textContent=state.admin?"▣ Dashboard":"▣ Admin";
-  $("adminCommentEntry").classList.toggle("hidden",!state.admin);
+  state.admin = !error && !!data;
+
+  $("adminOpen").textContent = state.admin
+    ? "▣ Dashboard"
+    : "▣ Admin";
+
+  $("adminCommentEntry").classList.toggle(
+    "hidden",
+    !state.admin
+  );
 
   return state.admin;
 }
