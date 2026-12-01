@@ -5,13 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090914">
-  <meta name="description" content="BK3P JIRRR — personal video space.">
-
-  <title>BK3P JIRRR — Video Space</title>
+  <meta name="description" content="BK3P JIRRR - VIDEO VIRAL BY RANS N ADMIN😹😹">
+  <title>BK3P JIRRR — VIDEO VIRAL BY RANS N ADMIN</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -22,54 +20,48 @@
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
 
-  <!-- HEADER -->
+  <!-- NAVIGASI -->
   <header class="topbar">
-
-    <a class="brand" href="#home" aria-label="BK3P beranda">
+    <a class="brand" href="#home" aria-label="BK3P JIRRR Beranda">
       <span class="brand-mark">B</span>
       <span>BK3P <b>JIRRR</b></span>
     </a>
 
-    <nav class="desktop-nav">
-      <a class="active" href="#home">Discover</a>
-      <a href="#library">Library</a>
-      <a href="#popular">Trending</a>
+    <nav class="desktop-nav" id="mainNav">
+      <a class="active" href="#home">Beranda</a>
+      <a href="#library">Koleksi Video</a>
+      <a href="#popular">Favorit</a>
     </nav>
 
     <div class="top-actions">
-
       <button
         class="icon-btn"
         id="themeToggle"
+        type="button"
         title="Ganti tema"
         aria-label="Ganti tema"
       >☼</button>
 
-      <button class="admin-open" id="adminOpen">
-        <span class="lock">▣</span>
-        Admin
+      <button class="admin-open" id="adminOpen" type="button">
+        <span class="lock">▣</span> Admin
       </button>
-
     </div>
   </header>
 
-
-  <!-- MAIN -->
   <main id="home">
 
-    <!-- HERO -->
+    <!-- BERANDA -->
     <section class="hero wrap">
-
       <div class="hero-copy">
 
         <div class="eyebrow">
           <span class="pulse"></span>
-          YOUR PERSONAL VIDEO UNIVERSE
+          VIDEO VIRAL BY RANS N ADMIN😹😹
         </div>
 
         <h1>
-          Enter your<br>
-          <span>own frequency.</span>
+          Selamat datang<br>
+          <span>di BK3P JIRRR.</span>
         </h1>
 
         <p class="hero-text">
@@ -78,90 +70,69 @@
         </p>
 
         <div class="hero-actions">
-
           <a class="primary-btn" href="#library">
-            Explore videos <span>↗</span>
+            Jelajahi Video <span>↗</span>
           </a>
 
-          <button class="ghost-btn" id="randomBtn">
-            ✦ Surprise me
+          <button class="ghost-btn" id="randomBtn" type="button">
+            ✦ Video Acak
           </button>
-
         </div>
 
+        <!-- STATISTIK UTAMA -->
         <div class="hero-stats">
-
           <div>
             <b id="totalCount">—</b>
-            <span>VIDEOS</span>
+            <span>VIDEO</span>
           </div>
 
           <i></i>
 
           <div>
-            <b id="totalViews">—</b>
-            <span>PLAYS</span>
+            <b class="online-status">
+              <span></span> ONLINE 24 JAM
+            </b>
+            <span>SELALU AKTIF</span>
           </div>
 
-          <i></i>
-
-          <div>
-            <b>24/7</b>
-            <span>YOUR SPACE</span>
-          </div>
-
+          <!-- Elemen tersembunyi untuk kompatibilitas app.js -->
+          <span id="totalViews" class="hidden">0</span>
         </div>
-
       </div>
 
       <div class="hero-art">
-
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
 
         <div class="hero-core">
           <div class="core-shine"></div>
-
           <span>BK3P</span>
           <small>VIDEO SPACE</small>
-
           <div class="core-play">▶</div>
         </div>
 
-        <span class="float-tag tag-one">
-          ✦ CURATED FOR YOU
-        </span>
-
-        <span class="float-tag tag-two">
-          ● NOW PLAYING
-        </span>
-
+        <span class="float-tag tag-one">✦ VIDEO VIRAL</span>
+        <span class="float-tag tag-two">● SELAMAT MENONTON</span>
       </div>
-
     </section>
 
-
-    <!-- VIDEO LIBRARY -->
+    <!-- KOLEKSI VIDEO -->
     <section class="wrap toolbar-section" id="library">
 
       <div class="section-heading">
-
         <div>
-          <div class="eyebrow">THE COLLECTION</div>
-          <h2>Explore <span>library.</span></h2>
+          <div class="eyebrow">KOLEKSI VIDEO</div>
+          <h2>Jelajahi <span>koleksi.</span></h2>
         </div>
 
         <div class="view-label">
           <span class="live-dot"></span>
-          PUBLIC ACCESS
+          AKSES PUBLIK
         </div>
-
       </div>
 
-
-      <!-- SEARCH -->
+      <!-- PENCARIAN DAN PENGURUTAN -->
       <div class="toolbar">
-
         <label class="searchbox">
           <span>⌕</span>
 
@@ -175,108 +146,76 @@
 
         <select id="sortSelect" aria-label="Urutkan video">
           <option value="newest">Terbaru</option>
-          <option value="popular">Paling sering ditonton</option>
+          <option value="popular">Paling banyak ditonton</option>
           <option value="oldest">Terlama</option>
         </select>
-
       </div>
 
-
-      <!-- CATEGORY -->
+      <!-- KATEGORI -->
       <div class="category-row" id="categoryRow">
-        <button class="chip active" data-category="all">
+        <button class="chip active" data-category="all" type="button">
           Semua
         </button>
       </div>
 
-
       <div class="result-line">
+        <span id="resultCount">Memuat koleksi...</span>
 
-        <span id="resultCount">
-          Memuat koleksi...
-        </span>
-
-        <button class="text-btn" id="clearFilters">
-          Reset filter ↺
+        <button class="text-btn" id="clearFilters" type="button">
+          Atur ulang filter ↺
         </button>
-
       </div>
 
-
-      <!-- VIDEO GRID -->
+      <!-- DAFTAR VIDEO -->
       <div class="video-grid" id="videoGrid">
-
         <div class="loading-card">
           <div class="loader"></div>
           <span>Menyiapkan koleksi...</span>
         </div>
-
       </div>
 
-
-      <!-- EMPTY STATE -->
+      <!-- KONDISI KOSONG -->
       <div class="empty-state hidden" id="emptyState">
-
         <div class="empty-icon">⌁</div>
-
         <h3>Belum ada video di sini</h3>
-
         <p>
-          Video yang sudah dipublikasikan admin
-          akan muncul di halaman ini.
+          Video yang sudah diterbitkan admin akan muncul di halaman ini.
         </p>
-
       </div>
 
     </section>
 
-
-    <!-- FAVORITES -->
+    <!-- FAVORIT -->
     <section class="wrap popular-strip" id="popular">
-
       <div>
+        <div class="eyebrow">DAFTAR FAVORIT KAMU</div>
 
-        <div class="eyebrow">YOUR WATCHLIST</div>
-
-        <h2>Saved <span>for later.</span></h2>
+        <h2>Disimpan <span>untuk nanti.</span></h2>
 
         <p>
           Video favorit yang kamu simpan di perangkat ini.
         </p>
-
       </div>
 
-      <button class="outline-btn" id="showFavorites">
-        View favorites <span>→</span>
+      <button class="outline-btn" id="showFavorites" type="button">
+        Lihat Favorit <span>→</span>
       </button>
-
     </section>
 
   </main>
 
-
   <!-- FOOTER -->
   <footer class="footer">
-
     <a class="brand small-brand" href="#home">
       <span class="brand-mark">B</span>
       <span>BK3P <b>JIRRR</b></span>
     </a>
 
-    <span>
-      Made for your own frequency.
-      <b>✦</b>
-    </span>
-
+    <span>VIDEO VIRAL BY RANS N ADMIN😹😹 <b>✦</b></span>
   </footer>
 
-
-  <!-- ================================= -->
-  <!-- VIDEO MODAL -->
-  <!-- ================================= -->
-
+  <!-- MODAL DETAIL VIDEO -->
   <div class="modal-backdrop hidden" id="videoModal">
-
     <section
       class="video-dialog"
       role="dialog"
@@ -284,113 +223,67 @@
       aria-label="Detail video"
     >
 
-      <button
-        class="close-btn"
-        id="closeVideo"
-        aria-label="Tutup"
-      >×</button>
-
+      <button class="close-btn" id="closeVideo" type="button" aria-label="Tutup">
+        ×
+      </button>
 
       <div class="player-wrap" id="playerWrap">
-
         <video
           id="videoPlayer"
           controls
           playsinline
           preload="metadata"
         ></video>
-
       </div>
-
 
       <div class="video-detail-body">
 
         <div class="detail-top">
-
           <div>
-
-            <div class="eyebrow" id="detailCategory">
-              VIDEO
-            </div>
-
-            <h2 id="detailTitle">
-              Judul video
-            </h2>
-
+            <div class="eyebrow" id="detailCategory">VIDEO</div>
+            <h2 id="detailTitle">Judul video</h2>
           </div>
 
-          <button class="favorite-btn" id="detailFavorite">
+          <button class="favorite-btn" id="detailFavorite" type="button">
             ♡ <span>Simpan</span>
           </button>
-
         </div>
-
 
         <p class="detail-caption" id="detailCaption"></p>
 
-
         <div class="detail-description">
-
           <h3>Deskripsi</h3>
-
           <p id="detailDescription"></p>
-
         </div>
 
-
-        <!-- COMMENTS -->
+        <!-- KOMENTAR -->
         <div class="comments-area">
-
           <div class="comments-heading">
-
             <h3>Komentar</h3>
-
-            <span id="commentCount">
-              0 komentar
-            </span>
-
+            <span id="commentCount">0 komentar</span>
           </div>
-
 
           <div id="commentList" class="comment-list"></div>
 
-
-          <!-- ADMIN COMMENT -->
-          <div
-            class="admin-comment-entry hidden"
-            id="adminCommentEntry"
-          >
-
+          <div class="admin-comment-entry hidden" id="adminCommentEntry">
             <textarea
               id="commentInput"
               rows="2"
               placeholder="Tulis komentar sebagai admin..."
             ></textarea>
 
-            <button
-              class="primary-btn compact"
-              id="addComment"
-            >
+            <button class="primary-btn compact" id="addComment" type="button">
               Kirim komentar ↗
             </button>
-
           </div>
-
         </div>
 
       </div>
-
     </section>
-
   </div>
 
-
-  <!-- ================================= -->
-  <!-- ADMIN LOGIN -->
-  <!-- ================================= -->
-
+  <!-- MODAL LOGIN ADMIN -->
   <div class="modal-backdrop hidden" id="loginModal">
-
     <section
       class="login-dialog"
       role="dialog"
@@ -398,29 +291,17 @@
       aria-label="Login admin"
     >
 
-      <button
-        class="close-btn"
-        id="closeLogin"
-        aria-label="Tutup"
-      >×</button>
+      <button class="close-btn" id="closeLogin" type="button" aria-label="Tutup">
+        ×
+      </button>
 
+      <div class="login-symbol">B<span>✦</span></div>
 
-      <div class="login-symbol">
-        B<span>✦</span>
-      </div>
+      <div class="eyebrow">AKSES KHUSUS ADMIN</div>
 
-      <div class="eyebrow">
-        RESTRICTED ACCESS
-      </div>
+      <h2>Portal <span>Admin.</span></h2>
 
-      <h2>
-        Admin <span>portal.</span>
-      </h2>
-
-      <p>
-        Masuk untuk mengelola koleksi BK3P JIRRR.
-      </p>
-
+      <p>Masuk untuk mengelola koleksi BK3P JIRRR.</p>
 
       <form id="loginForm">
 
@@ -436,52 +317,35 @@
           >
         </label>
 
-
         <label>
-          Password
+          Kata sandi
 
           <input
             type="password"
             id="adminPassword"
-            placeholder="Password"
+            placeholder="Masukkan kata sandi"
             required
             autocomplete="current-password"
           >
         </label>
 
-
-        <button
-          class="primary-btn full-btn"
-          type="submit"
-        >
-          Secure login <span>↗</span>
+        <button class="primary-btn full-btn" type="submit">
+          Masuk sebagai Admin <span>↗</span>
         </button>
 
       </form>
 
-
-      <div
-        class="form-message"
-        id="loginMessage"
-        role="status"
-      ></div>
-
+      <div class="form-message" id="loginMessage" role="status"></div>
 
       <div class="secure-note">
-        ⌑ Admin access only · Secure session
+        ⌑ Khusus admin · Sesi aman
       </div>
 
     </section>
-
   </div>
 
-
-  <!-- ================================= -->
-  <!-- ADMIN DASHBOARD -->
-  <!-- ================================= -->
-
+  <!-- DASHBOARD ADMIN -->
   <div class="modal-backdrop hidden" id="adminModal">
-
     <section
       class="admin-dialog"
       role="dialog"
@@ -489,98 +353,54 @@
       aria-label="Dashboard admin"
     >
 
-
-      <!-- ADMIN HEADER -->
       <div class="admin-header">
-
         <div>
-
-          <div class="eyebrow">
-            CONTROL CENTER
-          </div>
-
-          <h2>
-            Admin <span>dashboard.</span>
-          </h2>
-
+          <div class="eyebrow">PUSAT KENDALI</div>
+          <h2>Dasbor <span>Admin.</span></h2>
         </div>
 
-
         <div class="admin-head-actions">
-
           <span class="admin-status">
-            <i></i>
-            AUTHENTICATED
+            <i></i> TERHUBUNG
           </span>
 
           <button
             class="close-btn inline-close"
             id="closeAdmin"
+            type="button"
             aria-label="Tutup"
           >×</button>
-
         </div>
-
       </div>
 
-
-      <!-- ADMIN TABS -->
+      <!-- TAB ADMIN -->
       <div class="admin-tabs">
-
-        <button
-          class="tab-btn active"
-          data-tab="manage"
-        >
-          Video manager
+        <button class="tab-btn active" data-tab="manage" type="button">
+          Kelola Video
         </button>
 
-        <button
-          class="tab-btn"
-          data-tab="categories"
-        >
-          Categories
+        <button class="tab-btn" data-tab="categories" type="button">
+          Kategori
         </button>
 
-        <button
-          class="tab-btn"
-          data-tab="stats"
-        >
-          Statistics
+        <button class="tab-btn" data-tab="stats" type="button">
+          Statistik
         </button>
-
       </div>
 
-
-      <!-- ================================= -->
-      <!-- VIDEO MANAGER -->
-      <!-- ================================= -->
-
+      <!-- TAB KELOLA VIDEO -->
       <div class="admin-content" id="tabManage">
 
         <div class="admin-columns">
 
-
-          <!-- VIDEO EDITOR -->
           <form id="videoForm" class="editor-panel">
 
             <div class="panel-title">
-
-              <h3 id="formTitle">
-                Upload new video
-              </h3>
-
-              <span class="required-note">
-                * wajib
-              </span>
-
+              <h3 id="formTitle">Unggah Video Baru</h3>
+              <span class="required-note">* wajib</span>
             </div>
 
-
-            <input
-              type="hidden"
-              id="editingId"
-            >
-
+            <input type="hidden" id="editingId">
 
             <label>
               Judul video *
@@ -593,7 +413,6 @@
               >
             </label>
 
-
             <label>
               Caption
 
@@ -604,7 +423,6 @@
               >
             </label>
 
-
             <label>
               Deskripsi
 
@@ -614,16 +432,13 @@
                 maxlength="3000"
                 placeholder="Ceritakan detail video..."
               ></textarea>
-
             </label>
-
 
             <label>
               Kategori
 
               <select id="videoCategory"></select>
             </label>
-
 
             <label>
               File video
@@ -635,15 +450,12 @@
               >
 
               <small id="videoFileHint">
-                Pilih video dari perangkat.
-                MP4/WebM disarankan.
+                Pilih video dari perangkat. Saat edit, kosongkan jika tidak ingin mengganti.
               </small>
-
             </label>
 
-
             <label>
-              Thumbnail custom
+              Gambar sampul
 
               <input
                 type="file"
@@ -651,19 +463,10 @@
                 accept="image/*"
               >
 
-              <small>
-                Opsional. JPG, PNG, atau WebP.
-              </small>
-
+              <small>Opsional. JPG, PNG, atau WebP.</small>
             </label>
 
-
-            <!-- PREVIEW -->
-            <div
-              class="preview-box hidden"
-              id="previewBox"
-            >
-
+            <div class="preview-box hidden" id="previewBox">
               <video
                 id="previewVideo"
                 controls
@@ -673,21 +476,18 @@
 
               <img
                 id="previewImage"
-                alt="Preview thumbnail"
+                alt="Pratinjau gambar sampul"
                 class="hidden"
               >
-
             </div>
 
-
             <div class="form-row">
-
               <button
                 type="button"
                 class="outline-btn"
                 id="previewBtn"
               >
-                Preview
+                Pratinjau
               </button>
 
               <button
@@ -695,76 +495,43 @@
                 type="submit"
                 id="publishBtn"
               >
-                Publish video ↗
+                Terbitkan Video ↗
               </button>
-
             </div>
-
 
             <button
               type="button"
               class="text-btn hidden"
               id="cancelEdit"
             >
-              Batal edit
+              Batal mengedit
             </button>
 
-
-            <div
-              class="form-message"
-              id="uploadMessage"
-              role="status"
-            ></div>
+            <div class="form-message" id="uploadMessage" role="status"></div>
 
           </form>
 
-
-          <!-- VIDEO LIST -->
+          <!-- DAFTAR VIDEO ADMIN -->
           <div class="manager-panel">
 
             <div class="panel-title">
-
-              <h3>Published & drafts</h3>
-
-              <span id="adminVideoCount">
-                0 videos
-              </span>
-
+              <h3>Video Terbit & Draf</h3>
+              <span id="adminVideoCount">0 video</span>
             </div>
 
-
-            <div
-              id="adminVideoList"
-              class="admin-video-list"
-            >
-
-              <div class="muted">
-                Memuat video...
-              </div>
-
+            <div id="adminVideoList" class="admin-video-list">
+              <div class="muted">Memuat video...</div>
             </div>
 
           </div>
 
         </div>
-
       </div>
 
+      <!-- TAB KATEGORI -->
+      <div class="admin-content hidden" id="tabCategories">
 
-      <!-- ================================= -->
-      <!-- CATEGORY MANAGER -->
-      <!-- ================================= -->
-
-      <div
-        class="admin-content hidden"
-        id="tabCategories"
-      >
-
-        <form
-          id="categoryForm"
-          class="category-form"
-        >
-
+        <form id="categoryForm" class="category-form">
           <input
             id="newCategory"
             maxlength="40"
@@ -772,32 +539,17 @@
             required
           >
 
-          <button
-            class="primary-btn compact"
-            type="submit"
-          >
-            Tambah kategori +
+          <button class="primary-btn compact" type="submit">
+            Tambah Kategori +
           </button>
-
         </form>
 
-
-        <div
-          id="adminCategoryList"
-          class="admin-category-list"
-        ></div>
+        <div id="adminCategoryList" class="admin-category-list"></div>
 
       </div>
 
-
-      <!-- ================================= -->
-      <!-- STATISTICS -->
-      <!-- ================================= -->
-
-      <div
-        class="admin-content hidden"
-        id="tabStats"
-      >
+      <!-- TAB STATISTIK -->
+      <div class="admin-content hidden" id="tabStats">
 
         <div class="stats-grid">
 
@@ -818,48 +570,33 @@
 
         </div>
 
-
         <h3 class="stats-title">
-          Video paling sering ditonton
+          Video paling banyak ditonton
         </h3>
 
-
-        <div
-          id="topVideos"
-          class="top-videos"
-        ></div>
+        <div id="topVideos" class="top-videos"></div>
 
       </div>
 
     </section>
-
   </div>
 
-
-  <!-- TOAST -->
+  <!-- NOTIFIKASI -->
   <div class="toast hidden" id="toast"></div>
 
-
-  <!-- LOADER -->
-  <div
-    class="global-loader hidden"
-    id="globalLoader"
-  >
-
+  <!-- LOADING -->
+  <div class="global-loader hidden" id="globalLoader">
     <div class="loader"></div>
-
-    <span id="loaderText">
-      Loading...
-    </span>
-
+    <span id="loaderText">Memuat...</span>
   </div>
 
-
-  <!-- SCRIPTS -->
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <!-- KONFIGURASI -->
   <script src="config.js"></script>
 
+  <!-- JAVASCRIPT UTAMA -->
   <script src="app.js"></script>
 
 </body>
