@@ -1755,3 +1755,40 @@ h2 span {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* FIX MOBILE HAMBURGER MENU */
+@media (max-width: 600px) {
+  .desktop-nav.mobile-visible {
+    display: flex !important;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px 20px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--line);
+    z-index: 999;
+  }
+
+  .desktop-nav.mobile-visible a {
+    display: block;
+    padding: 15px;
+    color: var(--text);
+  }
+
+  .desktop-nav.mobile-visible a:hover {
+    color: var(--purple);
+  }
+
+  .mobile-menu {
+    display: block !important;
+    position: relative;
+    z-index: 1000;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+}
+
