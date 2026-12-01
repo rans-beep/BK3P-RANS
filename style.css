@@ -11,7 +11,6 @@
   --blue: #55b8ff;
   --pink: #d88aff;
   --shadow: 0 24px 80px rgba(0,0,0,.38);
-  --radius: 22px;
 }
 
 * {
@@ -24,11 +23,11 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
   transition: background .25s, color .25s;
 }
 
@@ -73,6 +72,8 @@ a {
   margin: auto;
 }
 
+/* LATAR */
+
 .ambient {
   position: fixed;
   z-index: -1;
@@ -110,8 +111,8 @@ a {
   padding: 0 max(24px, calc((100vw - 1160px)/2));
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--bg) 83%, transparent);
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(18px);
 }
 
@@ -141,7 +142,8 @@ a {
 
 .desktop-nav {
   display: flex;
-  gap: 34px;
+  align-items: center;
+  gap: 30px;
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
@@ -150,6 +152,21 @@ a {
 .desktop-nav a:hover,
 .desktop-nav a.active {
   color: var(--text);
+}
+
+.nav-game {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-game:hover {
+  border-color: var(--purple);
+  color: var(--purple);
 }
 
 .top-actions {
@@ -272,6 +289,12 @@ h2 span {
   box-shadow: 0 12px 30px #7653e966;
 }
 
+.primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .ghost-btn,
 .outline-btn {
   border: 1px solid var(--line);
@@ -293,7 +316,7 @@ h2 span {
 
 .hero-stats div {
   display: grid;
-  gap: 3px;
+  gap: 5px;
 }
 
 .hero-stats b {
@@ -312,7 +335,23 @@ h2 span {
   background: var(--line);
 }
 
-/* ILUSTRASI BK3P */
+.online-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5ee0b5;
+  font-size: 17px !important;
+}
+
+.online-status span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #5ee0b5;
+  box-shadow: 0 0 12px #5ee0b5;
+}
+
+/* ILUSTRASI */
 
 .hero-art {
   height: 400px;
@@ -425,7 +464,7 @@ h2 span {
   color: #5edbbd;
 }
 
-/* KOLEKSI VIDEO */
+/* KOLEKSI */
 
 .toolbar-section {
   padding-top: 35px;
@@ -472,6 +511,11 @@ h2 span {
   border: 1px solid var(--line);
   border-radius: 13px;
   color: var(--muted);
+}
+
+.searchbox:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px #9b72ff18;
 }
 
 .searchbox span {
@@ -700,9 +744,7 @@ h2 span {
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .empty-state {
@@ -763,12 +805,12 @@ h2 span {
   font-size: 15px;
 }
 
-/* MODAL VIDEO, LOGIN, ADMIN */
+/* MODAL UMUM */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 150;
   background: #050510c9;
   backdrop-filter: blur(12px);
   display: flex;
@@ -790,10 +832,6 @@ h2 span {
   overflow: auto;
 }
 
-.video-dialog {
-  width: min(850px, 100%);
-}
-
 .close-btn {
   position: absolute;
   right: 15px;
@@ -807,6 +845,12 @@ h2 span {
   color: white;
   font-size: 24px;
   line-height: 1;
+}
+
+/* DETAIL VIDEO */
+
+.video-dialog {
+  width: min(850px, 100%);
 }
 
 .player-wrap {
@@ -931,7 +975,7 @@ h2 span {
   min-width: 0;
 }
 
-/* LOGIN */
+/* LOGIN ADMIN */
 
 .login-dialog {
   width: min(420px, 100%);
@@ -1159,11 +1203,6 @@ h2 span {
   justify-content: flex-end;
 }
 
-.compact {
-  padding: 11px 14px;
-  font-size: 11px;
-}
-
 .preview-box {
   border: 1px dashed var(--line);
   border-radius: 12px;
@@ -1310,11 +1349,108 @@ h2 span {
   color: var(--muted);
 }
 
+.muted {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* MINI GAME */
+
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #050510d9;
+  backdrop-filter: blur(12px);
+}
+
+.game-box {
+  width: min(390px, 100%);
+  position: relative;
+  padding: 30px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--bg2);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.game-box h2 {
+  font: 700 29px 'Space Grotesk';
+  margin: 10px 0;
+}
+
+.game-box > p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.game-symbol {
+  margin: 0 auto 20px;
+  font-size: 25px;
+}
+
+.game-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 23px;
+}
+
+.game-number {
+  display: grid;
+  place-items: center;
+  width: 95px;
+  height: 95px;
+  margin: 24px auto;
+  border-radius: 25px;
+  background: linear-gradient(135deg,#9465ff,#398eea);
+  color: white;
+  font: 700 42px 'Space Grotesk';
+}
+
+.game-box input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+}
+
+.game-box input:focus {
+  border-color: var(--purple);
+}
+
+.game-message {
+  min-height: 20px;
+  font-weight: 700;
+}
+
+.game-score {
+  margin: 15px 0;
+}
+
+.game-box .full-btn {
+  width: 100%;
+}
+
 /* NOTIFIKASI DAN LOADER */
 
 .toast {
   position: fixed;
-  z-index: 90;
+  z-index: 400;
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
@@ -1329,7 +1465,7 @@ h2 span {
 .global-loader {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 500;
   background: #080816d9;
   display: grid;
   place-content: center;
@@ -1363,7 +1499,7 @@ h2 span {
   }
 }
 
-/* HP DAN MENU GARIS TIGA */
+/* HP */
 
 @media (max-width: 600px) {
   .wrap {
@@ -1373,6 +1509,11 @@ h2 span {
   .topbar {
     height: 68px;
     padding: 0 16px;
+    z-index: 200;
+  }
+
+  .brand {
+    font-size: 15px;
   }
 
   .desktop-nav {
@@ -1380,44 +1521,78 @@ h2 span {
   }
 
   .mobile-menu {
-    display: block;
+    display: grid !important;
+    place-items: center;
+    position: relative;
+    z-index: 202;
+    pointer-events: auto;
   }
 
-  /* Menu akan muncul ketika app.js menambahkan mobile-visible */
   .desktop-nav.mobile-visible {
     display: flex !important;
     position: absolute;
     top: 68px;
-    left: 0;
-    right: 0;
+    left: 12px;
+    right: 12px;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
-    padding: 12px 20px;
+    padding: 10px;
     background: var(--panel);
-    border-bottom: 1px solid var(--line);
+    border: 1px solid var(--line);
+    border-radius: 15px;
     box-shadow: var(--shadow);
-    z-index: 99;
+    z-index: 201;
   }
 
-  .desktop-nav.mobile-visible a {
+  .desktop-nav.mobile-visible a,
+  .desktop-nav.mobile-visible .nav-game {
     display: block;
-    padding: 15px 10px;
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    border: 0;
     border-bottom: 1px solid var(--line);
+    border-radius: 0;
   }
 
-  .desktop-nav.mobile-visible a:last-child {
+  .desktop-nav.mobile-visible .nav-game {
+    background: transparent;
+  }
+
+  .desktop-nav.mobile-visible > :last-child {
     border-bottom: 0;
+  }
+
+  .top-actions {
+    gap: 7px;
+  }
+
+  .icon-btn,
+  .mobile-menu {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-open {
+    padding: 0 10px;
+    height: 36px;
   }
 
   .hero {
     display: block;
-    padding-top: 62px;
+    padding-top: 55px;
     padding-bottom: 20px;
     min-height: auto;
   }
 
   .hero h1 {
-    font-size: 53px;
+    font-size: 51px;
+    letter-spacing: -2.5px;
+  }
+
+  .hero-text {
+    font-size: 13px;
   }
 
   .hero-art {
@@ -1441,6 +1616,11 @@ h2 span {
 
   .toolbar {
     flex-direction: column;
+  }
+
+  .searchbox {
+    width: 100%;
+    flex: none;
   }
 
   .toolbar select {
