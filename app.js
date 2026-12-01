@@ -1,1686 +1,1619 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-
-:root {
-  --bg: #090914;
-  --bg-soft: #101020;
-  --surface: #151528;
-  --surface-2: #1b1b32;
-  --surface-3: #22223b;
-  --text: #f5f3ff;
-  --muted: #9998b5;
-  --primary: #a78bfa;
-  --primary-2: #8b5cf6;
-  --accent: #e879f9;
-  --border: rgba(190, 170, 255, .14);
-  --success: #4ade80;
-  --danger: #fb7185;
-  --shadow: 0 25px 80px rgba(0, 0, 0, .35);
-  --radius: 20px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.6;
-}
-
-body.modal-open {
-  overflow: hidden;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: .55;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-video {
-  max-width: 100%;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.wrap {
-  width: min(1180px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* LATAR */
-.ambient {
-  position: fixed;
-  z-index: -1;
-  width: 420px;
-  height: 420px;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: .14;
-  pointer-events: none;
-}
-
-.ambient-a {
-  top: 100px;
-  left: -180px;
-  background: #7c3aed;
-}
-
-.ambient-b {
-  top: 550px;
-  right: -200px;
-  background: #db2777;
-}
-
-/* HEADER */
-.topbar {
-  position: sticky;
-  z-index: 50;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 76px;
-  padding: 12px max(24px, calc((100% - 1180px) / 2));
-  border-bottom: 1px solid var(--border);
-  background: rgba(9, 9, 20, .84);
-  backdrop-filter: blur(22px);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.7px;
-}
-
-.brand b {
-  color: var(--primary);
-}
-
-.brand-mark {
-  display: grid;
-  width: 37px;
-  height: 37px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 12px;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed);
-  color: white;
-  box-shadow: 0 5px 24px rgba(139, 92, 246, .3);
-}
-
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-}
-
-.desktop-nav a {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  transition: .2s;
-}
-
-.desktop-nav a:hover,
-.desktop-nav a.active {
-  color: var(--text);
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon-btn,
-.admin-open {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-}
-
-.icon-btn {
-  width: 40px;
-  font-size: 19px;
-}
-
-.admin-open {
-  gap: 8px;
-  padding: 0 15px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.admin-open:hover,
-.icon-btn:hover {
-  border-color: var(--primary);
-  background: var(--surface-2);
-}
-
-.lock {
-  color: var(--primary);
-}
-
-/* HERO */
-.hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 40px;
-  min-height: 590px;
-  padding-top: 65px;
-  padding-bottom: 75px;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 2;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.pulse,
-.live-dot {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 12px var(--success);
-}
-
-.hero h1 {
-  margin-top: 25px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(43px, 6vw, 75px);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -4px;
-}
-
-.hero h1 span,
-.section-heading h2 span,
-.popular-strip h2 span,
-.login-dialog h2 span,
-.admin-header h2 span {
-  color: var(--primary);
-}
-
-.hero-text {
-  max-width: 510px;
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 30px;
-}
-
-.primary-btn,
-.ghost-btn,
-.outline-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 13px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .2s;
-}
-
-.primary-btn {
-  border: 1px solid transparent;
-  background: linear-gradient(120deg, #a78bfa, #8b5cf6);
-  color: white;
-  box-shadow: 0 9px 28px rgba(139, 92, 246, .2);
-}
-
-.primary-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(139, 92, 246, .35);
-}
-
-.ghost-btn,
-.outline-btn {
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, .025);
-  color: var(--text);
-}
-
-.ghost-btn:hover,
-.outline-btn:hover {
-  border-color: var(--primary);
-  background: var(--surface);
-}
-
-.hero-stats {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-top: 48px;
-}
-
-.hero-stats > div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.hero-stats > div > b {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 25px;
-}
-
-.hero-stats > div > span {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.hero-stats > i {
-  width: 1px;
-  height: 35px;
-  background: var(--border);
-}
-
-.online-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--success);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px !important;
-  letter-spacing: 0 !important;
-}
-
-.online-status span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 10px var(--success);
-}
-
-/* ILUSTRASI HERO */
-.hero-art {
-  position: relative;
-  display: grid;
-  min-height: 390px;
-  place-items: center;
-}
-
-.hero-core {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  width: 230px;
-  height: 230px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .22);
-  border-radius: 42px;
-  background: linear-gradient(145deg, #34245d, #171329 65%);
-  box-shadow: 0 25px 100px rgba(139, 92, 246, .24);
-  transform: rotate(-7deg);
-}
-
-.hero-core > span {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 43px;
-  font-weight: 700;
-}
-
-.hero-core small {
-  color: #c4b5fd;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.core-play {
-  display: grid;
-  width: 43px;
-  height: 43px;
-  margin-top: 16px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--primary);
-  color: white;
-}
-
-.core-shine {
-  position: absolute;
-  top: -80px;
-  left: -50px;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .09);
-  filter: blur(15px);
-}
-
-.orbit {
-  position: absolute;
-  width: 330px;
-  height: 180px;
-  border: 1px solid rgba(167, 139, 250, .25);
-  border-radius: 50%;
-  transform: rotate(-30deg);
-}
-
-.orbit-two {
-  width: 390px;
-  height: 260px;
-  transform: rotate(55deg);
-  border-color: rgba(232, 121, 249, .17);
-}
-
-.float-tag {
-  position: absolute;
-  z-index: 3;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: rgba(21, 21, 40, .88);
-  color: var(--text);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  box-shadow: var(--shadow);
-}
-
-.tag-one {
-  top: 45px;
-  right: 5px;
-}
-
-.tag-two {
-  bottom: 50px;
-  left: 0;
-}
-
-/* KOLEKSI */
-.toolbar-section {
-  padding-top: 70px;
-  padding-bottom: 85px;
-  border-top: 1px solid var(--border);
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.section-heading h2,
-.popular-strip h2 {
-  margin-top: 9px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
-  letter-spacing: -1.8px;
-}
-
-.view-label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 13px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.toolbar {
-  display: flex;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.searchbox {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  align-items: center;
-  gap: 12px;
-  padding: 0 16px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--surface);
-}
-
-.searchbox > span {
-  color: var(--primary);
-  font-size: 25px;
-}
-
-.searchbox input {
-  width: 100%;
-  min-height: 49px;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font-size: 12px;
-}
-
-.searchbox input::placeholder {
-  color: #77768f;
-}
-
-.toolbar select,
-.category-form input {
-  min-height: 49px;
-  padding: 0 15px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  outline: 0;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12px;
-}
-
-.toolbar select option {
-  background: var(--surface);
-}
-
-.category-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 22px;
-}
-
-.chip {
-  min-height: 34px;
-  padding: 0 15px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-.chip:hover,
-.chip.active {
-  border-color: var(--primary);
-  background: rgba(167, 139, 250, .13);
-  color: var(--text);
-}
-
-.result-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 28px 0 17px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.text-btn {
-  border: 0;
-  background: transparent;
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.text-btn:hover {
-  color: var(--accent);
-}
-
-/* KARTU VIDEO */
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-
-.video-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  background: var(--surface);
-  transition: transform .25s, border-color .25s, box-shadow .25s;
-}
-
-.video-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(167, 139, 250, .5);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, .22);
-}
-
-.video-card-thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 0;
-  background: var(--surface-2);
-}
-
-.video-card-thumb img,
-.video-card-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .4s;
-}
-
-.video-card:hover .video-card-thumb img {
-  transform: scale(1.05);
-}
-
-.video-card-thumb::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 50%, rgba(0, 0, 0, .45));
-  content: "";
-  pointer-events: none;
-}
-
-.play-overlay {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 46px;
-  height: 46px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, .5);
-  border-radius: 50%;
-  background: rgba(139, 92, 246, .8);
-  color: white;
-  transform: translate(-50%, -50%);
-}
-
-.video-card-body {
-  padding: 16px;
-}
-
-.video-card-category {
-  color: var(--primary);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-
-.video-card-title {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 7px;
-  color: var(--text);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.video-card-caption {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 11px;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.video-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.favorite-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.favorite-btn.active,
-.favorite-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.loading-card,
-.empty-state {
-  display: flex;
-  min-height: 210px;
-  grid-column: 1 / -1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  border: 1px dashed var(--border);
-  border-radius: 18px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.empty-icon {
-  color: var(--primary);
-  font-size: 38px;
-}
-
-.empty-state h3 {
-  color: var(--text);
-}
-
-.empty-state p {
-  max-width: 340px;
-  font-size: 12px;
-}
-
-/* FAVORIT */
-.popular-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  margin-bottom: 80px;
-  padding: 35px;
-  border: 1px solid var(--border);
-  border-radius: 23px;
-  background: linear-gradient(110deg, rgba(124, 58, 237, .13), rgba(232, 121, 249, .04));
-}
-
-.popular-strip p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* FOOTER */
-.footer {
-  display: flex;
-  min-height: 90px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 20px max(24px, calc((100% - 1180px) / 2));
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.footer > span b {
-  color: var(--primary);
-}
-
-.small-brand {
-  font-size: 14px;
-}
-
-.small-brand .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  font-size: 13px;
-}
-
-/* MODAL */
-.modal-backdrop {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-  padding: 25px;
-  background: rgba(3, 3, 10, .82);
-  backdrop-filter: blur(12px);
-}
-
-.close-btn {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 23px;
-  line-height: 1;
-}
-
-.close-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-}
-
-.video-dialog,
-.login-dialog,
-.admin-dialog {
-  position: relative;
-  width: min(900px, 100%);
-  max-height: calc(100vh - 50px);
-  overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: var(--bg-soft);
-  box-shadow: var(--shadow);
-}
-
-.video-dialog > .close-btn,
-.login-dialog > .close-btn {
-  position: absolute;
-  z-index: 5;
-  top: 13px;
-  right: 13px;
-}
-
-.player-wrap {
-  display: grid;
-  min-height: 220px;
-  max-height: 520px;
-  place-items: center;
-  overflow: hidden;
-  background: #000;
-}
-
-.player-wrap video {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  object-fit: contain;
-}
-
-.video-detail-body {
-  padding: 25px;
-}
-
-.detail-top {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.detail-top h2 {
-  margin-top: 6px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 25px;
-  line-height: 1.3;
-}
-
-.detail-caption,
-.detail-description p {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 13px;
-  white-space: pre-wrap;
-}
-
-.detail-description {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.detail-description h3,
-.comments-heading h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
-}
-
-.comments-area {
-  margin-top: 28px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-}
-
-.comments-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.comments-heading span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.comment-list {
-  display: grid;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.comment-item {
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.comment-item p {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.admin-comment-entry {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.admin-comment-entry textarea,
-.editor-panel textarea,
-.editor-panel input,
-.editor-panel select,
-.login-dialog input {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  outline: 0;
-  background: var(--surface);
-  color: var(--text);
-}
-
-.admin-comment-entry textarea {
-  min-height: 45px;
-  padding: 11px;
-  resize: vertical;
-  font-size: 12px;
-}
-
-/* LOGIN */
-.login-dialog {
-  width: min(430px, 100%);
-  padding: 38px;
-}
-
-.login-symbol {
-  display: grid;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 25px;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: linear-gradient(135deg, #34245d, #171329);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 25px;
-  font-weight: 700;
-}
-
-.login-symbol span {
-  color: var(--primary);
-}
-
-.login-dialog h2 {
-  margin-top: 9px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 32px;
-}
-
-.login-dialog > p {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.login-dialog form {
-  display: grid;
-  gap: 17px;
-  margin-top: 25px;
-}
-
-.login-dialog label,
-.editor-panel label {
-  display: grid;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.login-dialog input,
-.editor-panel input,
-.editor-panel select {
-  min-height: 45px;
-  padding: 0 12px;
-  font-size: 12px;
-}
-
-.login-dialog input:focus,
-.editor-panel input:focus,
-.editor-panel textarea:focus,
-.editor-panel select:focus,
-.category-form input:focus {
-  border-color: var(--primary);
-}
-
-.full-btn {
-  width: 100%;
-  margin-top: 5px;
-}
-
-.secure-note {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 10px;
-  text-align: center;
-}
-
-/* ADMIN */
-.admin-dialog {
-  width: min(1100px, 100%);
-  padding: 27px;
-}
-
-.admin-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.admin-header h2 {
-  margin-top: 5px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 28px;
-}
-
-.admin-head-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.admin-status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--success);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.admin-status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--success);
-}
-
-.admin-tabs {
-  display: flex;
-  gap: 7px;
-  margin-top: 25px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--border);
-}
-
-.tab-btn {
-  min-height: 38px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.tab-btn:hover,
-.tab-btn.active {
-  border-color: var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.admin-content {
-  padding-top: 22px;
-}
-
-.admin-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.editor-panel,
-.manager-panel {
-  min-width: 0;
-  padding: 19px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .018);
-}
-
-.editor-panel {
-  display: grid;
-  align-content: start;
-  gap: 15px;
-}
-
-.panel-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 3px;
-}
-
-.panel-title h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 15px;
-}
-
-.panel-title > span,
-.required-note,
-.editor-panel small {
-  color: var(--muted);
-  font-size: 9px;
-}
-
-.editor-panel textarea {
-  min-height: 90px;
-  padding: 12px;
-  resize: vertical;
-  font-size: 12px;
-}
-
-.editor-panel input[type="file"] {
-  height: auto;
-  padding: 11px;
-}
-
-.editor-panel small {
-  line-height: 1.5;
-}
-
-.form-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.compact {
-  min-height: 39px;
-  padding-inline: 14px;
-  font-size: 10px;
-}
-
-.preview-box {
-  display: grid;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #000;
-}
-
-.preview-box video,
-.preview-box img {
-  width: 100%;
-  max-height: 220px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.admin-video-list,
-.admin-category-list,
-.top-videos {
-  display: grid;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.admin-video-item,
-.admin-category-item,
-.top-video-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.admin-video-item h4,
-.admin-category-item h4 {
-  overflow-wrap: anywhere;
-  font-size: 12px;
-}
-
-.admin-video-item p {
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.admin-item-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.admin-item-actions button {
-  min-height: 30px;
-  padding: 0 9px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 10px;
-}
-
-.admin-item-actions button:hover {
-  border-color: var(--primary);
-}
-
-.admin-item-actions .delete-btn {
-  color: var(--danger);
-}
-
-.category-form {
-  display: flex;
-  gap: 10px;
-  max-width: 550px;
-}
-
-.category-form input {
-  min-width: 0;
-  flex: 1;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-}
-
-.stat-card {
-  display: grid;
-  gap: 8px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: var(--surface);
-}
-
-.stat-card span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.stat-card b {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 29px;
-}
-
-.stats-title {
-  margin-top: 27px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
-}
-
-.top-video-item {
-  color: var(--text);
-  font-size: 12px;
-}
-
-.top-video-item span {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-/* PESAN DAN LOADING */
-.form-message {
-  min-height: 18px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.form-message.error {
-  color: var(--danger);
-}
-
-.form-message.success {
-  color: var(--success);
-}
-
-.toast {
-  position: fixed;
-  z-index: 200;
-  right: 22px;
-  bottom: 22px;
-  max-width: min(380px, calc(100% - 44px));
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 12px;
-  box-shadow: var(--shadow);
-  animation: toast-in .25s ease;
-}
-
-.global-loader {
-  position: fixed;
-  z-index: 250;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  background: rgba(9, 9, 20, .85);
-  color: var(--muted);
-  font-size: 12px;
-  backdrop-filter: blur(8px);
-}
-
-.loader {
-  width: 30px;
-  height: 30px;
-  border: 3px solid rgba(167, 139, 250, .2);
-  border-top-color: var(--primary);
-  border-radius: 50%;
-  animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* RESPONSIF TABLET */
-@media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr .8fr;
-    gap: 10px;
+(() => {
+  "use strict";
+
+  const cfg = window.BK3P_CONFIG || {};
+
+  const configured =
+    cfg.SUPABASE_URL &&
+    !cfg.SUPABASE_URL.includes("YOUR-PROJECT") &&
+    cfg.SUPABASE_ANON_KEY &&
+    !cfg.SUPABASE_ANON_KEY.includes("YOUR_");
+
+  const supabase = configured && window.supabase
+    ? window.supabase.createClient(
+        cfg.SUPABASE_URL,
+        cfg.SUPABASE_ANON_KEY,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        }
+      )
+    : null;
+
+  const $ = id => document.getElementById(id);
+
+  const state = {
+    videos: [],
+    adminVideos: [],
+    categories: [],
+    activeCategory: "all",
+    currentPage: 1,
+    perPage: 10,
+    favorites: new Set(
+      JSON.parse(localStorage.getItem("bk3p_favorites") || "[]")
+    ),
+    history: JSON.parse(
+      localStorage.getItem("bk3p_history") || "[]"
+    ),
+    admin: false,
+    user: null,
+    currentVideo: null,
+    editing: false,
+    previewUrl: null,
+    previewThumbUrl: null,
+    showFavorites: false,
+    adminSearch: "",
+    adminFilter: "all",
+    modalStack: []
+  };
+
+  const esc = s =>
+    String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
+
+  const fmt = n =>
+    new Intl.NumberFormat("id-ID").format(Number(n || 0));
+
+  const dateLabel = s =>
+    s
+      ? new Date(s).toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        })
+      : "-";
+
+  function toast(msg) {
+    if (!$("toast")) return;
+
+    $("toast").textContent = msg;
+    $("toast").classList.remove("hidden");
+
+    setTimeout(() => {
+      $("toast")?.classList.add("hidden");
+    }, 2600);
   }
 
-  .hero-art {
-    transform: scale(.85);
+  function setMessage(id, msg, ok = false) {
+    const el = $(id);
+    if (!el) return;
+
+    el.textContent = msg;
+    el.classList.toggle("success", ok);
   }
 
-  .video-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  function loader(on, msg = "Memuat...") {
+    $("globalLoader")?.classList.toggle("hidden", !on);
+
+    if ($("loaderText")) {
+      $("loaderText").textContent = msg;
+    }
   }
 
-  .admin-columns {
-    grid-template-columns: 1fr;
-  }
-}
+  function storageUrl(bucket, path) {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
 
-/* RESPONSIF HP */
-@media (max-width: 640px) {
-  .wrap {
-    width: calc(100% - 32px);
+    return supabase
+      ? supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl
+      : "";
   }
 
-  .topbar {
-    min-height: 65px;
-    padding: 10px 16px;
+  function videoUrl(v) {
+    return v.video_url || storageUrl("videos", v.video_path);
   }
 
-  .brand {
-    gap: 8px;
-    font-size: 16px;
+  function thumbUrl(v) {
+    return v.thumbnail_url || storageUrl("thumbnails", v.thumbnail_path);
   }
 
-  .brand-mark {
-    width: 33px;
-    height: 33px;
+  function ready() {
+    if (!supabase) {
+      if ($("videoGrid")) {
+        $("videoGrid").innerHTML = `
+          <div class="loading-card">
+            <b>Supabase belum dikonfigurasi.</b>
+            <span>Periksa config.js dan pengaturan Supabase.</span>
+          </div>
+        `;
+      }
+
+      return false;
+    }
+
+    return true;
   }
 
-  .desktop-nav {
-    display: none;
+  // =====================================
+  // NAVIGASI MODAL / TOMBOL BACK
+  // =====================================
+
+  function showModal(id) {
+    const modal = $(id);
+    if (!modal || !modal.classList.contains("hidden")) return;
+
+    history.pushState(
+      { bk3pModal: id },
+      "",
+      location.pathname + location.search + "#" + id
+    );
+
+    state.modalStack.push(id);
+
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
   }
 
-  .top-actions {
-    gap: 7px;
+  function hideModal(id, fromBack = false) {
+    const modal = $(id);
+
+    if (!modal || modal.classList.contains("hidden")) return;
+
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
+
+    if (!fromBack && topModal === id) {
+      history.back();
+      return;
+    }
+
+    modal.classList.add("hidden");
+
+    state.modalStack = state.modalStack.filter(
+      modalId => modalId !== id
+    );
+
+    if (id === "videoModal") {
+      $("videoPlayer")?.pause();
+      $("videoPlayer")?.removeAttribute("src");
+      $("videoPlayer")?.load();
+
+      state.currentVideo = null;
+    }
+
+    const anotherOpen = [
+      "videoModal",
+      "loginModal",
+      "adminModal"
+    ].some(mid =>
+      $(mid) && !$(mid).classList.contains("hidden")
+    );
+
+    if (!anotherOpen) {
+      document.body.style.overflow = "";
+    }
   }
 
-  .icon-btn {
-    width: 36px;
-    min-height: 36px;
+  window.addEventListener("popstate", () => {
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
+
+    if (topModal) {
+      hideModal(topModal, true);
+    }
+  });
+
+  // =====================================
+  // VIDEO PUBLIK
+  // =====================================
+
+  async function fetchAll() {
+    if (!ready()) return;
+
+    const [v, c] = await Promise.all([
+      supabase
+        .from("videos")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false }),
+
+      supabase
+        .from("categories")
+        .select("id,name")
+        .order("name")
+    ]);
+
+    if (v.error) {
+      console.error(v.error);
+      toast("Gagal memuat video.");
+      return;
+    }
+
+    state.videos = v.data || [];
+    state.categories = c.data || [];
+
+    renderCategories();
+    renderVideos();
+    updateStats();
   }
 
-  .admin-open {
-    min-height: 36px;
-    padding-inline: 10px;
-    font-size: 10px;
+  function renderCategories() {
+    if (!$("categoryRow")) return;
+
+    $("categoryRow").innerHTML =
+      '<button class="chip ' +
+      (state.activeCategory === "all" ? "active" : "") +
+      '" data-category="all">Semua</button>' +
+
+      state.categories.map(c => `
+        <button
+          class="chip ${
+            state.activeCategory === c.id ? "active" : ""
+          }"
+          data-category="${esc(c.id)}"
+        >${esc(c.name)}</button>
+      `).join("");
+
+    $("categoryRow").querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => {
+        state.activeCategory = b.dataset.category;
+        state.currentPage = 1;
+
+        renderCategories();
+        renderVideos();
+      });
+    });
+
+    if ($("videoCategory")) {
+      $("videoCategory").innerHTML =
+        '<option value="">Tanpa kategori</option>' +
+        state.categories.map(c => `
+          <option value="${esc(c.id)}">${esc(c.name)}</option>
+        `).join("");
+    }
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 0;
-    min-height: auto;
-    padding-top: 65px;
-    padding-bottom: 35px;
+  function filteredVideos() {
+    let list = [...state.videos];
+
+    const q = $("searchInput")?.value.trim().toLowerCase() || "";
+    const sort = $("sortSelect")?.value || "newest";
+
+    if (state.activeCategory !== "all") {
+      list = list.filter(v =>
+        v.category_id === state.activeCategory
+      );
+    }
+
+    if (state.showFavorites) {
+      list = list.filter(v => state.favorites.has(v.id));
+    }
+
+    if (q) {
+      list = list.filter(v =>
+        [v.title, v.caption, v.description].some(x =>
+          (x || "").toLowerCase().includes(q)
+        )
+      );
+    }
+
+    if (sort === "popular") {
+      list.sort((a, b) =>
+        Number(b.views || 0) - Number(a.views || 0)
+      );
+    }
+
+    if (sort === "oldest") {
+      list.sort((a, b) =>
+        new Date(a.created_at) - new Date(b.created_at)
+      );
+    }
+
+    if (sort === "newest") {
+      list.sort((a, b) =>
+        new Date(b.created_at) - new Date(a.created_at)
+      );
+    }
+
+    return list;
   }
 
-  .hero h1 {
-    margin-top: 19px;
-    font-size: clamp(42px, 12vw, 60px);
-    letter-spacing: -2.8px;
+  // =====================================
+  // PAGINATION
+  // =====================================
+
+  function renderPagination(totalPages) {
+    let pagination = $("videoPagination");
+
+    if (!pagination && $("videoGrid")) {
+      pagination = document.createElement("div");
+      pagination.id = "videoPagination";
+      pagination.className = "pagination";
+      $("videoGrid").insertAdjacentElement("afterend", pagination);
+    }
+
+    if (!pagination) return;
+
+    if (totalPages <= 1) {
+      pagination.innerHTML = "";
+      pagination.classList.add("hidden");
+      return;
+    }
+
+    pagination.classList.remove("hidden");
+
+    const current = state.currentPage;
+    const start = Math.max(1, current - 2);
+    const end = Math.min(totalPages, start + 4);
+    const pageStart = Math.max(1, end - 4);
+
+    let buttons = `
+      <button
+        type="button"
+        data-page="${current - 1}"
+        ${current === 1 ? "disabled" : ""}
+        aria-label="Halaman sebelumnya"
+      >‹</button>
+    `;
+
+    if (pageStart > 1) {
+      buttons += `
+        <button type="button" data-page="1">1</button>
+        ${pageStart > 2 ? '<span class="pagination-dots">…</span>' : ""}
+      `;
+    }
+
+    for (let page = pageStart; page <= end; page++) {
+      buttons += `
+        <button
+          type="button"
+          data-page="${page}"
+          class="${page === current ? "active" : ""}"
+          ${page === current ? 'aria-current="page"' : ""}
+        >${page}</button>
+      `;
+    }
+
+    if (end < totalPages) {
+      buttons += `
+        ${end < totalPages - 1 ? '<span class="pagination-dots">…</span>' : ""}
+        <button type="button" data-page="${totalPages}">
+          ${totalPages}
+        </button>
+      `;
+    }
+
+    buttons += `
+      <button
+        type="button"
+        data-page="${current + 1}"
+        ${current === totalPages ? "disabled" : ""}
+        aria-label="Halaman berikutnya"
+      >›</button>
+    `;
+
+    pagination.innerHTML = `
+      ${buttons}
+      <div class="pagination-info">
+        Halaman ${current} dari ${totalPages}
+      </div>
+    `;
+
+    pagination.querySelectorAll("[data-page]").forEach(button => {
+      button.addEventListener("click", () => {
+        const page = Number(button.dataset.page);
+
+        if (
+          !Number.isInteger(page) ||
+          page < 1 ||
+          page > totalPages ||
+          page === state.currentPage
+        ) return;
+
+        state.currentPage = page;
+        renderVideos();
+
+        $("library")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
+    });
   }
 
-  .hero-text {
-    font-size: 13px;
+  // =====================================
+  // RENDER VIDEO
+  // =====================================
+
+  function renderVideos() {
+    if (!$("videoGrid")) return;
+
+    const list = filteredVideos();
+    const totalPages = Math.ceil(list.length / state.perPage);
+
+    if (state.currentPage > totalPages) {
+      state.currentPage = Math.max(1, totalPages);
+    }
+
+    if (state.currentPage < 1) {
+      state.currentPage = 1;
+    }
+
+    const startIndex = (state.currentPage - 1) * state.perPage;
+    const pageVideos = list.slice(
+      startIndex,
+      startIndex + state.perPage
+    );
+
+    if ($("resultCount")) {
+      $("resultCount").textContent =
+        `${list.length} video` +
+        (state.showFavorites ? " · Favorit" : "") +
+        (list.length
+          ? ` · Menampilkan ${startIndex + 1}–${Math.min(
+              startIndex + state.perPage,
+              list.length
+            )}`
+          : "");
+    }
+
+    $("emptyState")?.classList.toggle(
+      "hidden",
+      list.length !== 0
+    );
+
+    $("videoGrid").innerHTML = pageVideos.map(v => {
+      const t = thumbUrl(v);
+
+      const cat =
+        state.categories.find(c => c.id === v.category_id)?.name ||
+        "Tanpa kategori";
+
+      const saved = state.favorites.has(v.id);
+
+      return `
+        <article
+          class="video-card"
+          data-id="${esc(v.id)}"
+          tabindex="0"
+        >
+          <div class="thumb-wrap">
+            ${
+              t
+                ? `<img loading="lazy" src="${esc(t)}" alt="${esc(v.title)}">`
+                : '<div class="thumb-placeholder">BK3P ✦</div>'
+            }
+
+            <span class="card-category">${esc(cat)}</span>
+
+            <button
+              class="bookmark ${saved ? "saved" : ""}"
+              data-fav="${esc(v.id)}"
+              aria-label="Simpan favorit"
+            >
+              ${saved ? "♥" : "♡"}
+            </button>
+
+            <div class="play-overlay"><span>▶</span></div>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">${esc(v.title)}</h3>
+
+            <p class="card-caption">
+              ${esc(v.caption || v.description || "Belum ada caption.")}
+            </p>
+
+            <div class="card-meta">
+              <span>▶ ${fmt(v.views)} kali ditonton</span>
+              <span>${dateLabel(v.created_at)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    renderPagination(totalPages);
+
+    $("videoGrid").querySelectorAll(".video-card").forEach(card => {
+      card.addEventListener("click", e => {
+        if (e.target.closest("[data-fav]")) return;
+        openVideo(card.dataset.id);
+      });
+
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openVideo(card.dataset.id);
+        }
+      });
+    });
+
+    $("videoGrid").querySelectorAll("[data-fav]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        toggleFavorite(btn.dataset.fav);
+      });
+    });
   }
 
-  .hero-actions {
-    margin-top: 24px;
+  function updateStats() {
+    if ($("totalCount")) {
+      $("totalCount").textContent = fmt(state.videos.length);
+    }
   }
 
-  .hero-art {
-    min-height: 310px;
-    margin-top: 15px;
-    transform: scale(.8);
+  // =====================================
+  // FAVORIT
+  // =====================================
+
+  function toggleFavorite(id) {
+    if (state.favorites.has(id)) {
+      state.favorites.delete(id);
+    } else {
+      state.favorites.add(id);
+    }
+
+    localStorage.setItem(
+      "bk3p_favorites",
+      JSON.stringify([...state.favorites])
+    );
+
+    renderVideos();
+
+    if (state.currentVideo?.id === id) {
+      updateDetailFavorite();
+    }
   }
 
-  .hero-stats {
-    gap: 19px;
-    margin-top: 32px;
+  function updateDetailFavorite() {
+    const b = $("detailFavorite");
+    if (!b) return;
+
+    const saved =
+      state.currentVideo &&
+      state.favorites.has(state.currentVideo.id);
+
+    b.classList.toggle("saved", !!saved);
+
+    b.innerHTML =
+      (saved ? "♥" : "♡") +
+      `<span>${saved ? "Tersimpan" : "Simpan favorit"}</span>`;
   }
 
-  .hero-stats > div > b {
-    font-size: 21px;
+  // =====================================
+  // PEMUTAR VIDEO
+  // =====================================
+
+  async function openVideo(id) {
+    const v =
+      state.videos.find(x => x.id === id) ||
+      state.adminVideos.find(x => x.id === id);
+
+    if (!v) return;
+
+    state.currentVideo = v;
+
+    const player = $("videoPlayer");
+
+    if (player) {
+      player.pause();
+      player.src = videoUrl(v);
+      player.load();
+    }
+
+    if ($("detailTitle")) {
+      $("detailTitle").textContent = v.title;
+    }
+
+    if ($("detailCategory")) {
+      $("detailCategory").textContent =
+        state.categories.find(c => c.id === v.category_id)?.name ||
+        "VIDEO";
+    }
+
+    if ($("detailCaption")) {
+      $("detailCaption").textContent = v.caption || "";
+    }
+
+    if ($("detailDescription")) {
+      $("detailDescription").textContent =
+        v.description || "Belum ada deskripsi.";
+    }
+
+    updateDetailFavorite();
+
+    showModal("videoModal");
+
+    state.history = [
+      id,
+      ...state.history.filter(x => x !== id)
+    ].slice(0, 100);
+
+    localStorage.setItem(
+      "bk3p_history",
+      JSON.stringify(state.history)
+    );
+
+    renderComments(id);
+
+    if (supabase && v.published) {
+      supabase.rpc("increment_video_view", {
+        video_id: id
+      }).then(({ error }) => {
+        if (!error) {
+          v.views = Number(v.views || 0) + 1;
+          updateStats();
+          renderVideos();
+        }
+      });
+    }
   }
 
-  .online-status {
-    font-size: 11px !important;
+  function closeVideo() {
+    hideModal("videoModal");
   }
 
-  .toolbar-section {
-    padding-top: 48px;
-    padding-bottom: 55px;
+  // =====================================
+  // KOMENTAR
+  // =====================================
+
+  async function renderComments(id) {
+    if (!supabase || !$("commentList")) return;
+
+    $("commentList").innerHTML =
+      '<div class="no-comments">Memuat komentar...</div>';
+
+    const { data, error } = await supabase
+      .from("comments")
+      .select("id,body,created_at")
+      .eq("video_id", id)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      $("commentList").innerHTML =
+        '<div class="no-comments">Komentar belum dapat dimuat.</div>';
+      return;
+    }
+
+    const rows = data || [];
+
+    if ($("commentCount")) {
+      $("commentCount").textContent =
+        `${rows.length} komentar`;
+    }
+
+    $("commentList").innerHTML = rows.length
+      ? rows.map(c => `
+          <div class="comment-item">
+            <b>✦ Admin</b>
+            <p>${esc(c.body)}</p>
+            <small>${dateLabel(c.created_at)}</small>
+          </div>
+        `).join("")
+      : '<div class="no-comments">Belum ada komentar.</div>';
+
+    $("adminCommentEntry")?.classList.toggle(
+      "hidden",
+      !state.admin
+    );
   }
 
-  .section-heading {
-    align-items: start;
+  async function addComment() {
+    const body = $("commentInput")?.value.trim();
+
+    if (!body || !state.currentVideo || !state.admin) return;
+
+    const { error } = await supabase
+      .from("comments")
+      .insert({
+        video_id: state.currentVideo.id,
+        body
+      });
+
+    if (error) {
+      toast("Gagal menambahkan komentar.");
+      return;
+    }
+
+    $("commentInput").value = "";
+
+    renderComments(state.currentVideo.id);
+    toast("Komentar berhasil ditambahkan.");
   }
 
-  .section-heading h2,
-  .popular-strip h2 {
-    font-size: 31px;
+  // =====================================
+  // LOGIN ADMIN
+  // =====================================
+
+  async function checkAdmin(session) {
+    state.user = session?.user || null;
+    state.admin = false;
+
+    if (!state.user || !supabase) {
+      if ($("adminOpen")) {
+        $("adminOpen").textContent = "▣ Admin";
+      }
+
+      $("adminCommentEntry")?.classList.add("hidden");
+      return false;
+    }
+
+    const { data, error } = await supabase
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", state.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("ADMIN ERROR:", error);
+      toast("Gagal memeriksa akses admin.");
+      return false;
+    }
+
+    state.admin = !!data;
+
+    if ($("adminOpen")) {
+      $("adminOpen").textContent = state.admin
+        ? "▣ Dashboard"
+        : "▣ Admin";
+    }
+
+    $("adminCommentEntry")?.classList.toggle(
+      "hidden",
+      !state.admin
+    );
+
+    return state.admin;
   }
 
-  .view-label {
-    padding: 7px 9px;
-    font-size: 8px;
+  async function openAdmin() {
+    if (!ready()) return;
+
+    if (state.admin) {
+      showModal("adminModal");
+      await refreshAdmin();
+    } else {
+      showModal("loginModal");
+    }
   }
 
-  .toolbar {
-    flex-direction: column;
+  function closeLogin() {
+    hideModal("loginModal");
   }
 
-  .toolbar select {
-    width: 100%;
+  function closeAdmin() {
+    hideModal("adminModal");
   }
 
-  .video-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
+  async function login(e) {
+    e.preventDefault();
+
+    setMessage("loginMessage", "Sedang memeriksa akun...");
+
+    const { data, error } = await supabase.auth
+      .signInWithPassword({
+        email: $("adminEmail").value,
+        password: $("adminPassword").value
+      });
+
+    if (error) {
+      setMessage(
+        "loginMessage",
+        "Login gagal. Periksa email dan kata sandi."
+      );
+      return;
+    }
+
+    const allowed = await checkAdmin(data.session);
+
+    if (!allowed) {
+      await supabase.auth.signOut();
+
+      setMessage(
+        "loginMessage",
+        "Akun ini tidak terdaftar sebagai admin."
+      );
+
+      return;
+    }
+
+    $("loginModal")?.classList.add("hidden");
+
+    const index = state.modalStack.lastIndexOf("loginModal");
+
+    if (index !== -1) {
+      state.modalStack[index] = "adminModal";
+    } else {
+      state.modalStack.push("adminModal");
+    }
+
+    history.replaceState(
+      { bk3pModal: "adminModal" },
+      "",
+      location.pathname + location.search + "#adminModal"
+    );
+
+    $("adminModal")?.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+
+    $("loginForm")?.reset();
+    setMessage("loginMessage", "");
+
+    await refreshAdmin();
   }
 
-  .video-card {
-    display: grid;
-    grid-template-columns: 42% 1fr;
+  async function logout() {
+    if (!confirm("Yakin ingin keluar dari akun admin?")) return;
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      toast("Gagal logout.");
+      return;
+    }
+
+    state.admin = false;
+    state.user = null;
+    state.adminVideos = [];
+
+    hideModal("adminModal", true);
+
+    if ($("adminOpen")) {
+      $("adminOpen").textContent = "▣ Admin";
+    }
+
+    toast("Berhasil logout.");
   }
 
-  .video-card-thumb {
-    height: 100%;
-    min-height: 145px;
-    aspect-ratio: auto;
+  // =====================================
+  // DASHBOARD ADMIN
+  // =====================================
+
+  async function refreshAdmin() {
+    if (!state.admin) return;
+
+    await Promise.all([
+      loadAdminVideos(),
+      loadAdminCategories(),
+      loadStats()
+    ]);
   }
 
-  .video-card-body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 12px;
+  async function loadAdminVideos() {
+    if (!state.admin) return;
+
+    const { data, error } = await supabase
+      .from("videos")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error(error);
+
+      if ($("adminVideoList")) {
+        $("adminVideoList").textContent =
+          "Gagal memuat daftar video.";
+      }
+
+      return;
+    }
+
+    state.adminVideos = data || [];
+
+    renderAdminVideos();
   }
 
-  .video-card-title {
-    font-size: 14px;
+  function renderAdminVideos() {
+    const box = $("adminVideoList");
+    if (!box) return;
+
+    let rows = [...state.adminVideos];
+
+    if (state.adminFilter === "published") {
+      rows = rows.filter(v => v.published);
+    }
+
+    if (state.adminFilter === "draft") {
+      rows = rows.filter(v => !v.published);
+    }
+
+    if (state.adminSearch) {
+      rows = rows.filter(v =>
+        (v.title || "").toLowerCase()
+          .includes(state.adminSearch.toLowerCase())
+      );
+    }
+
+    if ($("adminVideoCount")) {
+      $("adminVideoCount").textContent =
+        `${rows.length} video`;
+    }
+
+    box.innerHTML = `
+      <div class="admin-tools">
+        <input
+          id="adminSearchInput"
+          placeholder="Cari video admin..."
+          value="${esc(state.adminSearch)}"
+        >
+
+        <select id="adminFilter">
+          <option value="all">Semua video</option>
+          <option value="published">Sudah tayang</option>
+          <option value="draft">Draf</option>
+        </select>
+      </div>
+
+      ${
+        rows.length
+          ? rows.map(v => {
+              const cat =
+                state.categories.find(c =>
+                  c.id === v.category_id
+                )?.name || "Tanpa kategori";
+
+              return `
+                <div class="admin-video-row">
+                  <img
+                    src="${esc(thumbUrl(v))}"
+                    alt=""
+                    onerror="this.style.display='none'"
+                  >
+
+                  <div>
+                    <b>${esc(v.title)}</b>
+                    <small>
+                      ${esc(cat)} · ${fmt(v.views)} kali ditonton ·
+                      ${v.published ? "Tayang" : "Draf"}
+                    </small>
+                  </div>
+
+                  <div class="row-actions">
+                    <button data-edit="${esc(v.id)}">
+                      Edit
+                    </button>
+
+                    <button data-publish="${esc(v.id)}">
+                      ${v.published ? "Jadikan draf" : "Terbitkan"}
+                    </button>
+
+                    <button
+                      class="delete-btn"
+                      data-delete="${esc(v.id)}"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : '<div class="muted">Video tidak ditemukan.</div>'
+      }
+    `;
+
+    const search = $("adminSearchInput");
+
+    search?.addEventListener("input", e => {
+      state.adminSearch = e.target.value;
+      const pos = e.target.selectionStart;
+
+      renderAdminVideos();
+
+      $("adminSearchInput")?.focus();
+      $("adminSearchInput")?.setSelectionRange(pos, pos);
+    });
+
+    if ($("adminFilter")) {
+      $("adminFilter").value = state.adminFilter;
+
+      $("adminFilter").addEventListener("change", e => {
+        state.adminFilter = e.target.value;
+        renderAdminVideos();
+      });
+    }
+
+    box.querySelectorAll("[data-edit]").forEach(b => {
+      b.addEventListener("click", () =>
+        editVideo(b.dataset.edit)
+      );
+    });
+
+    box.querySelectorAll("[data-delete]").forEach(b => {
+      b.addEventListener("click", () =>
+        deleteVideo(b.dataset.delete)
+      );
+    });
+
+    box.querySelectorAll("[data-publish]").forEach(b => {
+      b.addEventListener("click", () =>
+        togglePublish(b.dataset.publish)
+      );
+    });
   }
 
-  .video-card-caption {
-    font-size: 10px;
+  async function togglePublish(id) {
+    const video = state.adminVideos.find(v => v.id === id);
+
+    if (!video || !state.admin) return;
+
+    const next = !video.published;
+
+    const { error } = await supabase
+      .from("videos")
+      .update({ published: next })
+      .eq("id", id);
+
+    if (error) {
+      toast("Gagal mengubah status video.");
+      return;
+    }
+
+    toast(next ? "Video berhasil diterbitkan." : "Video dijadikan draf.");
+
+    await fetchAll();
+    await refreshAdmin();
   }
 
-  .popular-strip {
-    align-items: start;
-    flex-direction: column;
-    margin-bottom: 50px;
-    padding: 24px;
+  function editVideo(id) {
+    const v = state.adminVideos.find(x => x.id === id);
+    if (!v) return;
+
+    state.editing = true;
+
+    $("editingId").value = v.id;
+    $("videoTitle").value = v.title;
+    $("videoCaption").value = v.caption || "";
+    $("videoDescription").value = v.description || "";
+    $("videoCategory").value = v.category_id || "";
+
+    $("videoFileHint").textContent =
+      "Kosongkan jika tidak ingin mengganti video.";
+
+    $("formTitle").textContent = "Edit video";
+    $("publishBtn").textContent = "Simpan perubahan ↗";
+
+    $("cancelEdit").classList.remove("hidden");
+
+    $("videoForm").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   }
 
-  .footer {
-    align-items: start;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    padding: 22px 16px;
+  function clearPreviewUrls() {
+    if (state.previewUrl) {
+      URL.revokeObjectURL(state.previewUrl);
+      state.previewUrl = null;
+    }
+
+    if (state.previewThumbUrl) {
+      URL.revokeObjectURL(state.previewThumbUrl);
+      state.previewThumbUrl = null;
+    }
   }
 
-  .modal-backdrop {
-    align-items: flex-start;
-    padding: 12px;
+  function resetEditor() {
+    state.editing = false;
+
+    clearPreviewUrls();
+
+    $("videoForm")?.reset();
+
+    if ($("editingId")) {
+      $("editingId").value = "";
+    }
+
+    if ($("formTitle")) {
+      $("formTitle").textContent = "Unggah video baru";
+    }
+
+    if ($("publishBtn")) {
+      $("publishBtn").textContent = "Terbitkan video ↗";
+    }
+
+    if ($("videoFileHint")) {
+      $("videoFileHint").textContent =
+        "Pilih video dari perangkat. Saat edit, kosongkan jika tidak ingin mengganti.";
+    }
+
+    $("cancelEdit")?.classList.add("hidden");
+    $("previewBox")?.classList.add("hidden");
+
+    $("previewVideo")?.removeAttribute("src");
+    $("previewImage")?.removeAttribute("src");
+
+    setMessage("uploadMessage", "");
   }
 
-  .video-dialog,
-  .login-dialog,
-  .admin-dialog {
-    max-height: calc(100vh - 24px);
-    border-radius: 17px;
+  async function uploadFile(file, bucket) {
+    const ext = (file.name.split(".").pop() || "bin")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+
+    const path =
+      `${state.user.id}/${crypto.randomUUID()}.${ext}`;
+
+    const { error } = await supabase.storage
+      .from(bucket)
+      .upload(path, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type || undefined
+      });
+
+    if (error) throw error;
+
+    return path;
   }
 
-  .video-detail-body {
-    padding: 17px;
+  async function saveVideo(e) {
+    e.preventDefault();
+
+    if (!state.admin) return;
+
+    const id = $("editingId").value;
+    const title = $("videoTitle").value.trim();
+
+    if (!title) return;
+
+    const videoFile = $("videoFile").files[0];
+    const thumbFile = $("thumbnailFile").files[0];
+
+    if (!id && !videoFile) {
+      setMessage(
+        "uploadMessage",
+        "Pilih file video terlebih dahulu."
+      );
+      return;
+    }
+
+    loader(true, "Sedang mengunggah video...");
+
+    try {
+      let video_path;
+      let thumbnail_path;
+
+      if (videoFile) {
+        video_path = await uploadFile(videoFile, "videos");
+      }
+
+      if (thumbFile) {
+        thumbnail_path = await uploadFile(
+          thumbFile,
+          "thumbnails"
+        );
+      }
+
+      const existing = state.adminVideos.find(v => v.id === id);
+
+      const payload = {
+        title,
+        caption: $("videoCaption").value.trim(),
+        description: $("videoDescription").value.trim(),
+        category_id: $("videoCategory").value || null,
+        published: existing ? existing.published : true
+      };
+
+      if (video_path) payload.video_path = video_path;
+      if (thumbnail_path) payload.thumbnail_path = thumbnail_path;
+
+      let result;
+
+      if (id) {
+        result = await supabase
+          .from("videos")
+          .update(payload)
+          .eq("id", id);
+      } else {
+        result = await supabase
+          .from("videos")
+          .insert({
+            ...payload,
+            video_path
+          });
+      }
+
+      if (result.error) throw result.error;
+
+      setMessage("uploadMessage", "Berhasil disimpan!", true);
+
+      resetEditor();
+
+      await fetchAll();
+      await refreshAdmin();
+
+      toast("Video berhasil disimpan.");
+
+    } catch (err) {
+      console.error(err);
+
+      setMessage(
+        "uploadMessage",
+        "Gagal menyimpan: " +
+        (err.message || "Periksa Storage dan kebijakan akses.")
+      );
+
+    } finally {
+      loader(false);
+    }
   }
 
-  .detail-top h2 {
-    font-size: 20px;
+  async function deleteVideo(id) {
+    if (!state.admin) return;
+
+    if (!confirm("Yakin ingin menghapus video ini?")) return;
+
+    const { data: v } = await supabase
+      .from("videos")
+      .select("video_path,thumbnail_path")
+      .eq("id", id)
+      .single();
+
+    const { error } = await supabase
+      .from("videos")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      toast("Gagal menghapus video.");
+      return;
+    }
+
+    const paths = [];
+
+    if (v?.video_path) {
+      paths.push({
+        bucket: "videos",
+        path: v.video_path
+      });
+    }
+
+    if (v?.thumbnail_path) {
+      paths.push({
+        bucket: "thumbnails",
+        path: v.thumbnail_path
+      });
+    }
+
+    for (const x of paths) {
+      await supabase.storage
+        .from(x.bucket)
+        .remove([x.path]);
+    }
+
+    await fetchAll();
+    await refreshAdmin();
+
+    toast("Video berhasil dihapus.");
   }
 
-  .admin-comment-entry {
-    flex-direction: column;
+  // =====================================
+  // KATEGORI
+  // =====================================
+
+  async function loadAdminCategories() {
+    const { data, error } = await supabase
+      .from("categories")
+      .select("id,name")
+      .order("name");
+
+    if (error) {
+      toast("Gagal memuat kategori.");
+      return;
+    }
+
+    state.categories = data || [];
+
+    renderCategories();
+
+    if (!$("adminCategoryList")) return;
+
+    $("adminCategoryList").innerHTML =
+      state.categories.map(c => `
+        <div class="admin-category-row">
+          <span>${esc(c.name)}</span>
+          <button data-catdelete="${esc(c.id)}">
+            Hapus
+          </button>
+        </div>
+      `).join("") ||
+      '<div class="muted">Belum ada kategori.</div>';
+
+    $("adminCategoryList")
+      .querySelectorAll("[data-catdelete]")
+      .forEach(b => {
+        b.addEventListener("click", async () => {
+          if (!confirm("Yakin ingin menghapus kategori ini?")) return;
+
+          const { error } = await supabase
+            .from("categories")
+            .delete()
+            .eq("id", b.dataset.catdelete);
+
+          if (error) {
+            toast("Kategori gagal dihapus.");
+            return;
+          }
+
+          await fetchAll();
+          await refreshAdmin();
+
+          toast("Kategori berhasil dihapus.");
+        });
+      });
   }
 
-  .login-dialog {
-    margin: auto 0;
-    padding: 28px 20px;
+  async function addCategory(e) {
+    e.preventDefault();
+
+    if (!state.admin) return;
+
+    const name = $("newCategory").value.trim();
+    if (!name) return;
+
+    const { error } = await supabase
+      .from("categories")
+      .insert({ name });
+
+    if (error) {
+      toast("Gagal menambahkan kategori.");
+      return;
+    }
+
+    $("categoryForm").reset();
+
+    await fetchAll();
+    await refreshAdmin();
+
+    toast("Kategori berhasil ditambahkan.");
   }
 
-  .admin-dialog {
-    padding: 18px 13px;
+  // =====================================
+  // STATISTIK ADMIN
+  // =====================================
+
+  async function loadStats() {
+    const { data, error } = await supabase
+      .from("videos")
+      .select("id,title,views,published");
+
+    if (error) return;
+
+    const rows = data || [];
+
+    const { count } = await supabase
+      .from("comments")
+      .select("*", {
+        count: "exact",
+        head: true
+      });
+
+    if ($("statVideos")) {
+      $("statVideos").textContent = fmt(rows.length);
+    }
+
+    if ($("statViews")) {
+      $("statViews").textContent = fmt(
+        rows.reduce(
+          (a, v) => a + Number(v.views || 0),
+          0
+        )
+      );
+    }
+
+    if ($("statComments")) {
+      $("statComments").textContent = fmt(count || 0);
+    }
+
+    if ($("topVideos")) {
+      $("topVideos").innerHTML =
+        [...rows]
+          .sort((a, b) =>
+            Number(b.views || 0) - Number(a.views || 0)
+          )
+          .slice(0, 8)
+          .map(v => `
+            <div class="top-video-row">
+              <b>${esc(v.title)}</b>
+              <span>${fmt(v.views)} kali ditonton</span>
+            </div>
+          `)
+          .join("") ||
+        '<div class="muted">Belum ada data.</div>';
+    }
   }
 
-  .admin-header h2 {
-    font-size: 23px;
+  function showTab(tab) {
+    ["manage", "categories", "stats"].forEach(t => {
+      const el = $("tab" + t[0].toUpperCase() + t.slice(1));
+
+      el?.classList.toggle("hidden", t !== tab);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.classList.toggle(
+        "active",
+        b.dataset.tab === tab
+      );
+    });
   }
 
-  .admin-status {
-    display: none;
+  // =====================================
+  // PREVIEW VIDEO DAN THUMBNAIL
+  // =====================================
+
+  function preview() {
+    const vf = $("videoFile")?.files[0];
+    const tf = $("thumbnailFile")?.files[0];
+
+    clearPreviewUrls();
+
+    if (!vf && !tf) {
+      $("previewBox")?.classList.add("hidden");
+      toast("Pilih video atau thumbnail untuk pratinjau.");
+      return;
+    }
+
+    $("previewBox")?.classList.remove("hidden");
+
+    if (vf) {
+      state.previewUrl = URL.createObjectURL(vf);
+
+      $("previewVideo").src = state.previewUrl;
+      $("previewVideo").classList.remove("hidden");
+    } else {
+      $("previewVideo")?.classList.add("hidden");
+      $("previewVideo")?.removeAttribute("src");
+    }
+
+    if (tf) {
+      state.previewThumbUrl = URL.createObjectURL(tf);
+
+      $("previewImage").src = state.previewThumbUrl;
+      $("previewImage").classList.remove("hidden");
+    } else {
+      $("previewImage")?.classList.add("hidden");
+      $("previewImage")?.removeAttribute("src");
+    }
   }
 
-  .admin-tabs {
-    gap: 4px;
+  // =====================================
+  // INISIALISASI
+  // =====================================
+
+  async function init() {
+    if (!ready()) return;
+
+    await fetchAll();
+
+    const { data } = await supabase.auth.getSession();
+
+    await checkAdmin(data.session);
+
+    supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        setTimeout(() => checkAdmin(session), 0);
+      }
+    );
   }
 
-  .tab-btn {
-    flex: 1;
-    padding-inline: 7px;
-    font-size: 10px;
+  // =====================================
+  // EVENT LISTENER
+  // =====================================
+
+  $("searchInput")?.addEventListener("input", () => {
+    state.currentPage = 1;
+    renderVideos();
+  });
+
+  $("sortSelect")?.addEventListener("change", () => {
+    state.currentPage = 1;
+    renderVideos();
+  });
+
+  $("clearFilters")?.addEventListener("click", () => {
+    if ($("searchInput")) $("searchInput").value = "";
+    if ($("sortSelect")) $("sortSelect").value = "newest";
+
+    state.activeCategory = "all";
+    state.showFavorites = false;
+    state.currentPage = 1;
+
+    if ($("showFavorites")) {
+      $("showFavorites").textContent = "Lihat favorit →";
+    }
+
+    renderCategories();
+    renderVideos();
+  });
+
+  $("showFavorites")?.addEventListener("click", () => {
+    state.showFavorites = !state.showFavorites;
+    state.currentPage = 1;
+
+    $("showFavorites").textContent =
+      state.showFavorites
+        ? "Tampilkan semua video →"
+        : "Lihat favorit →";
+
+    document.querySelector("#library")
+      ?.scrollIntoView({ behavior: "smooth" });
+
+    renderVideos();
+  });
+
+  $("randomBtn")?.addEventListener("click", () => {
+    if (state.videos.length) {
+      const v = state.videos[
+        Math.floor(Math.random() * state.videos.length)
+      ];
+
+      openVideo(v.id);
+    } else {
+      toast("Belum ada video.");
+    }
+  });
+
+  $("themeToggle")?.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+      "bk3p_theme",
+      document.body.classList.contains("light")
+        ? "light"
+        : "dark"
+    );
+  });
+
+  if (localStorage.getItem("bk3p_theme") === "light") {
+    document.body.classList.add("light");
   }
 
-  .editor-panel,
-  .manager-panel {
-    padding: 13px;
-  }
+  $("adminOpen")?.addEventListener("click", openAdmin);
 
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
+  $("closeVideo")?.addEventListener("click", closeVideo);
 
-  .stat-card {
-    padding: 14px;
-  }
+  $("videoModal")?.addEventListener("click", e => {
+    if (e.target === $("videoModal")) closeVideo();
+  });
 
-  .stat-card b {
-    font-size: 24px;
-  }
+  $("detailFavorite")?.addEventListener("click", () => {
+    if (state.currentVideo) {
+      toggleFavorite(state.currentVideo.id);
+    }
+  });
 
-  .category-form {
-    flex-direction: column;
-  }
+  $("closeLogin")?.addEventListener("click", closeLogin);
+  $("closeAdmin")?.addEventListener("click", closeAdmin);
 
-  .category-form button {
-    width: 100%;
-  }
-}
+  $("loginForm")?.addEventListener("submit", login);
+  $("videoForm")?.addEventListener("submit", saveVideo);
 
-/* HP KECIL */
-@media (max-width: 380px) {
-  .hero h1 {
-    font-size: 39px;
-  }
+  $("cancelEdit")?.addEventListener("click", resetEditor);
+  $("previewBtn")?.addEventListener("click", preview);
+  $("addComment")?.addEventListener("click", addComment);
 
-  .hero-actions > * {
-    width: 100%;
-  }
+  $("categoryForm")?.addEventListener("submit", addCategory);
 
-  .hero-art {
-    margin-inline: -25px;
-    transform: scale(.7);
-  }
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      showTab(b.dataset.tab);
+    });
+  });
 
-  .video-card {
-    grid-template-columns: 39% 1fr;
-  }
+  // Tidak ada menu hamburger atau fitur game.
 
-  .video-card-thumb {
-    min-height: 130px;
-  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
 
-  .video-card-title {
-    font-size: 12px;
-  }
-}
+    const topModal =
+      state.modalStack[state.modalStack.length - 1];
 
-/* AKSESIBILITAS */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
+    if (topModal) {
+      hideModal(topModal);
+    }
+  });
 
-::selection {
-  background: rgba(167, 139, 250, .35);
-  color: white;
-}
+  init();
+
+})();
